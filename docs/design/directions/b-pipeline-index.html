@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Direction B: Pipeline Index</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+    />
+    <link rel="stylesheet" href="base.css" />
+    <style>
+      .wrap {
+        padding: 0 40px;
+      }
+      .intro {
+        padding: 150px 40px 64px;
+        display: grid;
+        grid-template-columns: 8fr 4fr;
+        align-items: end;
+        gap: 24px;
+      }
+      .intro h1 {
+        font-size: 72px;
+        font-weight: 300;
+        letter-spacing: -0.035em;
+        line-height: 1.02;
+      }
+      .intro h1 em {
+        font-style: normal;
+        color: var(--pink);
+      }
+      .filters {
+        display: flex;
+        gap: 10px;
+        padding: 0 40px 28px;
+        align-items: center;
+      }
+      .filters .count {
+        margin-left: auto;
+        color: var(--ash);
+        font-size: 13px;
+      }
+      .tab {
+        border: 1px solid var(--b2);
+        border-radius: 999px;
+        padding: 8px 16px;
+        font-size: 14px;
+        font-weight: 400;
+        color: var(--fog);
+      }
+      .tab.on {
+        border-color: var(--lime);
+        color: #000;
+        background: var(--lime);
+      }
+      .head {
+        display: grid;
+        grid-template-columns: 90px 2.2fr 1.3fr 1.1fr 160px;
+        padding: 0 40px 12px;
+        color: var(--ash);
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .big {
+        display: grid;
+        grid-template-columns: 90px 2.2fr 1.3fr 1.1fr 160px;
+        padding: 28px 40px;
+        border-top: 1px solid var(--b1);
+        align-items: start;
+      }
+      .big .y {
+        color: var(--ash);
+        font-size: 14px;
+        padding-top: 10px;
+      }
+      .big h2 {
+        font-size: 44px;
+        font-weight: 300;
+        letter-spacing: -0.03em;
+        line-height: 1.05;
+      }
+      .big .desc {
+        color: var(--fog);
+        font-size: 17px;
+        line-height: 1.5;
+        margin-top: 12px;
+        max-width: 34ch;
+      }
+      .big .media {
+        grid-column: 3 / 5;
+        aspect-ratio: 16/9;
+        overflow: hidden;
+      }
+      .big .st {
+        justify-self: end;
+        font-size: 12px;
+        padding-top: 12px;
+      }
+      .tag-live {
+        color: var(--pink);
+      }
+      .disc {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin-top: 18px;
+      }
+      .disc span {
+        font-size: 12px;
+        color: var(--ash);
+        border: 1px solid var(--b1);
+        border-radius: 999px;
+        padding: 4px 10px;
+      }
+
+      .sep {
+        padding: 72px 40px 18px;
+        font-size: 13px;
+        color: var(--ash);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 90px 2.2fr 1.3fr 1.1fr 160px;
+        padding: 16px 40px;
+        border-top: 1px solid var(--b1);
+        font-size: 20px;
+        align-items: center;
+        position: relative;
+      }
+      .row .y,
+      .row .s {
+        color: var(--ash);
+        font-size: 14px;
+      }
+      .row .c {
+        color: var(--fog);
+        font-size: 16px;
+      }
+      .row .s {
+        justify-self: end;
+      }
+      .row.hover {
+        background: var(--smoke);
+      }
+      .row.hover .t {
+        color: var(--lime);
+      }
+      .row .peek {
+        position: absolute;
+        left: 560px;
+        top: -60px;
+        width: 300px;
+        z-index: 2;
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7);
+      }
+
+      .studio {
+        margin-top: 120px;
+        display: grid;
+        grid-template-columns: 5fr 7fr;
+        gap: 24px;
+        padding: 96px 40px;
+        border-top: 1px solid var(--b1);
+      }
+      .studio p {
+        font-size: 26px;
+        line-height: 1.4;
+        max-width: 32ch;
+      }
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1px;
+        background: var(--b1);
+        border: 1px solid var(--b1);
+      }
+      .steps div {
+        background: #000;
+        padding: 24px;
+      }
+      .steps b {
+        font-weight: 400;
+        font-size: 22px;
+        display: block;
+        margin-bottom: 10px;
+      }
+      .steps span {
+        color: var(--fog);
+        font-size: 15px;
+        line-height: 1.5;
+      }
+
+      /* PROJECT: case file */
+      .case {
+        display: grid;
+        grid-template-columns: 380px 1fr;
+      }
+      .side {
+        border-right: 1px solid var(--b1);
+        padding: 140px 32px 40px 40px;
+      }
+      .side .back {
+        color: var(--ash);
+        font-size: 14px;
+      }
+      .side h1 {
+        font-size: 46px;
+        font-weight: 300;
+        letter-spacing: -0.03em;
+        line-height: 1.02;
+        margin-top: 28px;
+      }
+      .side dl {
+        margin-top: 36px;
+        display: grid;
+        grid-template-columns: 110px 1fr;
+        row-gap: 12px;
+        font-size: 15px;
+      }
+      .side dt {
+        color: var(--ash);
+      }
+      .pipe {
+        margin-top: 44px;
+      }
+      .pipe .k {
+        color: var(--ash);
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 14px;
+      }
+      .pipe ol {
+        list-style: none;
+        position: relative;
+      }
+      .pipe li {
+        position: relative;
+        padding: 0 0 18px 26px;
+        font-size: 16px;
+      }
+      .pipe li::before {
+        content: '';
+        position: absolute;
+        left: 4px;
+        top: 7px;
+        width: 9px;
+        height: 9px;
+        border-radius: 99px;
+        border: 2px solid var(--lime);
+      }
+      .pipe li::after {
+        content: '';
+        position: absolute;
+        left: 9px;
+        top: 18px;
+        bottom: 0;
+        width: 1px;
+        background: var(--b2);
+      }
+      .pipe li:last-child::after {
+        display: none;
+      }
+      .pipe small {
+        display: block;
+        color: var(--ash);
+        font-size: 13px;
+        margin-top: 2px;
+      }
+      .main {
+        padding: 100px 40px 80px;
+      }
+      .main .hero {
+        aspect-ratio: 16/9;
+        overflow: hidden;
+        position: relative;
+      }
+      .main .hero .ctl {
+        position: absolute;
+        left: 20px;
+        bottom: 20px;
+        display: flex;
+        gap: 8px;
+      }
+      .main .txt {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        padding: 56px 0;
+      }
+      .main .txt .lede {
+        font-size: 30px;
+        line-height: 1.3;
+        letter-spacing: -0.01em;
+      }
+      .main .txt p {
+        font-size: 18px;
+        line-height: 1.55;
+        color: var(--fog);
+      }
+      .grid2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .grid2 img {
+        aspect-ratio: 16/9;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ============ HOME ============ -->
+    <div class="frame" id="home">
+      <nav class="nav">
+        <img class="logo" src="img/horizontal_logo.png" alt="KarmaLab" />
+        <div class="links">
+          <span style="color: var(--lime)">Work</span><span>Studio</span><span>Open source</span
+          ><span>Contact</span>
+        </div>
+      </nav>
+
+      <section class="intro">
+        <h1>
+          Hybrid production for film, exhibitions and the web.
+          <em>We design the pipeline, then build it.</em>
+        </h1>
+      </section>
+
+      <div class="filters">
+        <span class="tab on">All</span><span class="tab">Film</span
+        ><span class="tab">Installation</span><span class="tab">Interface</span
+        ><span class="tab">AI</span>
+        <span class="count mono">11 projects</span>
+      </div>
+      <div class="head mono">
+        <span>Year</span><span>Project</span><span></span><span></span
+        ><span style="justify-self: end">Status</span>
+      </div>
+
+      <article class="big">
+        <span class="y mono">2026</span>
+        <div>
+          <h2>Une vie en France</h2>
+          <p class="desc">Short-form biopic series. Cinétévé for France Télévisions.</p>
+          <div class="disc"><span>Film</span><span>AI</span><span>Post-production</span></div>
+        </div>
+        <div class="media"><img class="cover" src="img/une-vie-en-france.jpg" alt="" /></div>
+        <span class="st mono tag-live">New</span>
+      </article>
+      <article class="big">
+        <span class="y mono">2026</span>
+        <div>
+          <h2>Women in AI</h2>
+          <p class="desc">AI musical short film.</p>
+          <div class="disc"><span>Film</span><span>AI</span></div>
+        </div>
+        <div class="media"><img class="cover" src="img/women-in-ai.jpg" alt="" /></div>
+        <span class="st mono" style="color: var(--ash)">2026</span>
+      </article>
+      <article class="big">
+        <span class="y mono">2025</span>
+        <div>
+          <h2>Strike Against the Archive</h2>
+          <p class="desc">Exhibition at ADAGP.</p>
+          <div class="disc"><span>Installation</span><span>Interface</span></div>
+        </div>
+        <div class="media"><img class="cover" src="img/strike.jpg" alt="" /></div>
+        <span class="st mono" style="color: var(--ash)">2025</span>
+      </article>
+
+      <div class="sep mono">Earlier</div>
+      <div class="row">
+        <span class="y mono">2026</span><span class="t">Moustache</span
+        ><span class="c">Spec commercial</span><span class="c">Film</span
+        ><span class="s mono">↗</span>
+      </div>
+      <div class="row">
+        <span class="y mono">2024</span><span class="t">Failing Forward</span
+        ><span class="c">ARTE</span><span class="c">Film, AI</span><span class="s mono">↗</span>
+      </div>
+      <div class="row hover">
+        <span class="y mono">Reel</span><span class="t">This is Karma</span
+        ><span class="c">Showreel</span><span class="c">Film</span><span class="s mono">↗</span>
+        <img class="peek" src="img/this-is-karma.jpg" alt="" />
+      </div>
+      <div class="row">
+        <span class="y mono">2018</span><span class="t">Coup de cœur</span
+        ><span class="c">Bibliothèque historique</span><span class="c">Installation</span
+        ><span class="s mono">↗</span>
+      </div>
+      <div class="row">
+        <span class="y mono">2017</span><span class="t">Diabetes awareness</span
+        ><span class="c">Sanofi</span><span class="c">Installation</span
+        ><span class="s mono">↗</span>
+      </div>
+      <div class="row">
+        <span class="y mono">Web</span><span class="t">Peter Lindbergh</span
+        ><span class="c">Design: David Polonia</span><span class="c">Interface</span
+        ><span class="s mono">↗</span>
+      </div>
+      <div class="row">
+        <span class="y mono">Web</span><span class="t">Kenzo</span
+        ><span class="c">Design: Kim Boutin</span><span class="c">Interface</span
+        ><span class="s mono">↗</span>
+      </div>
+      <div class="row" style="border-bottom: 1px solid var(--b1)">
+        <span class="y mono">Web</span><span class="t">Madame C</span
+        ><span class="c">Design: Caroline Ritzler</span><span class="c">Interface</span
+        ><span class="s mono">↗</span>
+      </div>
+
+      <section class="studio">
+        <p>
+          Most projects start from tools instead of structure. We design the structure, and it stays
+          yours.
+        </p>
+        <div class="steps">
+          <div><b>Pipeline design</b><span>The right structure, tools and budget logic.</span></div>
+          <div>
+            <b>Production</b><span>We assemble the team and keep the whole thing coherent.</span>
+          </div>
+          <div><b>Technology</b><span>Emerging tools, AI included, explained honestly.</span></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ PROJECT ============ -->
+    <div class="frame" id="project">
+      <nav class="nav">
+        <img class="logo" src="img/horizontal_logo.png" alt="KarmaLab" />
+        <div class="links">
+          <span style="color: var(--lime)">Work</span><span>Studio</span><span>Open source</span
+          ><span>Contact</span>
+        </div>
+      </nav>
+      <div class="case">
+        <aside class="side">
+          <span class="back">← All work</span>
+          <h1>Failing Forward</h1>
+          <dl>
+            <dt>Format</dt>
+            <dd>Narrative short film</dd>
+            <dt>Distribution</dt>
+            <dd>ARTE</dd>
+            <dt>Year</dt>
+            <dd>2024</dd>
+            <dt>Disciplines</dt>
+            <dd>Film, AI, CGI</dd>
+          </dl>
+          <div class="pipe">
+            <div class="k mono">
+              Pipeline
+              <span class="ph" style="text-transform: none; letter-spacing: 0">(example)</span>
+            </div>
+            <ol>
+              <li>Script &amp; storyboard<small>Human-written</small></li>
+              <li>Image generation<small>Tool names</small></li>
+              <li>Animation &amp; compositing<small>Tool names</small></li>
+              <li>Edit, grade, sound<small>Tool names</small></li>
+            </ol>
+          </div>
+          <div style="margin-top: 36px"><a class="pill sm">Watch on ARTE ↗</a></div>
+        </aside>
+        <main class="main">
+          <div class="hero">
+            <img class="cover" src="img/failing-forward.jpg" alt="" />
+            <div class="ctl">
+              <span class="pill sm fill">▶ Play</span><span class="pill sm ghost">Sound off</span>
+            </div>
+          </div>
+          <div class="txt">
+            <div class="lede">Narrative short film distributed by ARTE.</div>
+            <p class="ph">
+              [The brief. What KarmaLab designed and built. What the pipeline made possible, and
+              what it cost or removed.]
+            </p>
+          </div>
+          <div class="grid2">
+            <img class="cover" src="img/failing-forward-2.jpg" alt="" />
+            <img class="cover" src="img/failing-forward.jpg" alt="" style="object-position: left" />
+          </div>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

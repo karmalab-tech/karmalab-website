@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Direction A: Screening Room</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+    />
+    <link rel="stylesheet" href="base.css" />
+    <style>
+      /* HOME */
+      .now {
+        height: 900px;
+        position: relative;
+      }
+      .now img {
+        position: absolute;
+        inset: 0;
+      }
+      .now .scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(0, 0, 0, 0.45) 0%,
+          rgba(0, 0, 0, 0) 25%,
+          rgba(0, 0, 0, 0) 50%,
+          rgba(0, 0, 0, 0.85) 100%
+        );
+      }
+      .now .cap {
+        position: absolute;
+        left: 40px;
+        right: 40px;
+        bottom: 48px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: end;
+        gap: 40px;
+      }
+      .now h1 {
+        font-size: 104px;
+        line-height: 0.95;
+        letter-spacing: -0.04em;
+        font-weight: 300;
+      }
+      .now .sub {
+        margin-top: 18px;
+        font-size: 20px;
+        color: var(--fog);
+      }
+      .status {
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--pink);
+        margin-bottom: 18px;
+      }
+      .progress {
+        position: absolute;
+        left: 40px;
+        right: 40px;
+        bottom: 20px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+      .progress span {
+        height: 2px;
+        background: rgba(255, 255, 255, 0.25);
+      }
+      .progress span:first-child {
+        background: var(--bone);
+      }
+
+      .recent {
+        padding: 120px 40px 40px;
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        column-gap: 24px;
+        row-gap: 96px;
+      }
+      .card .media {
+        aspect-ratio: 16/9;
+        overflow: hidden;
+      }
+      .card .meta {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 18px;
+        font-size: 14px;
+        color: var(--ash);
+      }
+      .card h3 {
+        font-size: 36px;
+        font-weight: 300;
+        letter-spacing: -0.02em;
+        margin-top: 6px;
+      }
+      .c1 {
+        grid-column: 1 / 9;
+      }
+      .c2 {
+        grid-column: 9 / 13;
+        align-self: end;
+      }
+      .c2 .media {
+        aspect-ratio: 4/5;
+      }
+      .c3 {
+        grid-column: 3 / 13;
+      }
+
+      .archive {
+        padding: 120px 40px 80px;
+      }
+      .archive h2 {
+        font-size: 56px;
+        font-weight: 300;
+        letter-spacing: -0.03em;
+        margin-bottom: 40px;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 120px 1.4fr 1fr 1fr 40px;
+        padding: 22px 0;
+        border-top: 1px solid var(--b1);
+        font-size: 22px;
+        align-items: center;
+        position: relative;
+      }
+      .row:last-child {
+        border-bottom: 1px solid var(--b1);
+      }
+      .row .y,
+      .row .d {
+        color: var(--ash);
+        font-size: 15px;
+      }
+      .row .c {
+        color: var(--fog);
+        font-size: 18px;
+      }
+      .row.hover {
+        color: var(--lime);
+      }
+      .row .thumb {
+        position: absolute;
+        right: 60px;
+        top: 50%;
+        width: 320px;
+        transform: translateY(-50%) rotate(-2deg);
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7);
+      }
+
+      .foot {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        padding: 120px 40px 80px;
+        border-top: 1px solid var(--b1);
+      }
+      .foot h2 {
+        font-size: 88px;
+        font-weight: 300;
+        letter-spacing: -0.04em;
+        line-height: 1;
+      }
+      .foot h2 em {
+        font-style: normal;
+        color: var(--pink);
+      }
+      .foot img {
+        width: 300px;
+        justify-self: center;
+      }
+      .small {
+        display: flex;
+        gap: 32px;
+        color: var(--ash);
+        font-size: 14px;
+        padding: 0 40px 40px;
+      }
+
+      /* PROJECT */
+      .phero {
+        height: 820px;
+        position: relative;
+      }
+      .phero img {
+        position: absolute;
+        inset: 0;
+      }
+      .phero .scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(0, 0, 0, 0.4),
+          rgba(0, 0, 0, 0) 30%,
+          rgba(0, 0, 0, 0) 60%,
+          #000
+        );
+      }
+      .phero .play {
+        position: absolute;
+        left: 50%;
+        top: 46%;
+        transform: translate(-50%, -50%);
+      }
+      .ptitle {
+        padding: 0 40px;
+        margin-top: -120px;
+        position: relative;
+      }
+      .ptitle h1 {
+        font-size: 112px;
+        font-weight: 300;
+        letter-spacing: -0.045em;
+        line-height: 0.95;
+      }
+      .facts {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+        padding: 48px 40px;
+        border-bottom: 1px solid var(--b1);
+      }
+      .facts .k {
+        color: var(--ash);
+        font-size: 13px;
+        letter-spacing: 0.02em;
+      }
+      .facts .v {
+        font-size: 19px;
+        margin-top: 6px;
+      }
+      .body {
+        display: grid;
+        grid-template-columns: 4fr 8fr;
+        gap: 24px;
+        padding: 96px 40px;
+      }
+      .body p {
+        font-size: 26px;
+        line-height: 1.45;
+        max-width: 30ch;
+      }
+      .body .lede {
+        font-size: 34px;
+        line-height: 1.3;
+        letter-spacing: -0.01em;
+        max-width: 26ch;
+      }
+      .stills {
+        display: grid;
+        grid-template-columns: 7fr 5fr;
+        gap: 12px;
+        padding: 0 40px;
+      }
+      .stills .tall {
+        grid-row: span 2;
+      }
+      .credits {
+        display: grid;
+        grid-template-columns: 4fr 8fr;
+        padding: 120px 40px;
+        gap: 24px;
+      }
+      .credits dl {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        row-gap: 14px;
+        column-gap: 24px;
+        font-size: 16px;
+      }
+      .credits dt {
+        color: var(--ash);
+      }
+      .next {
+        display: block;
+        position: relative;
+        height: 420px;
+      }
+      .next img {
+        position: absolute;
+        inset: 0;
+        opacity: 0.5;
+      }
+      .next .t {
+        position: absolute;
+        left: 40px;
+        bottom: 48px;
+      }
+      .next .t span {
+        color: var(--fog);
+        font-size: 16px;
+      }
+      .next .t div {
+        font-size: 80px;
+        letter-spacing: -0.04em;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ============ HOME ============ -->
+    <div class="frame" id="home">
+      <nav class="nav">
+        <img class="logo" src="img/horizontal_logo.png" alt="KarmaLab" />
+        <div class="links">
+          <span>Work</span><span>Studio</span><span style="color: var(--lime)">Contact</span>
+        </div>
+      </nav>
+
+      <section class="now">
+        <img class="cover" src="img/une-vie-en-france-2.jpg" alt="" />
+        <div class="scrim"></div>
+        <div class="cap">
+          <div>
+            <div class="status mono">Latest release</div>
+            <h1>Une vie en France</h1>
+            <div class="sub">Short-form biopic series. Cinétévé for France Télévisions, 2026.</div>
+          </div>
+          <a class="pill">View project</a>
+        </div>
+        <div class="progress"><span></span><span></span><span></span></div>
+      </section>
+
+      <section class="recent">
+        <article class="card c1">
+          <div class="media"><img class="cover" src="img/women-in-ai.jpg" alt="" /></div>
+          <div class="meta"><span>AI musical short film</span><span>2026</span></div>
+          <h3>Women in AI</h3>
+        </article>
+        <article class="card c2">
+          <div class="media"><img class="cover" src="img/moustache.jpg" alt="" /></div>
+          <div class="meta"><span>Spec commercial</span><span>2026</span></div>
+          <h3>Moustache</h3>
+        </article>
+        <article class="card c3">
+          <div class="media"><img class="cover" src="img/strike.jpg" alt="" /></div>
+          <div class="meta"><span>Exhibition, ADAGP</span><span>2025</span></div>
+          <h3>Strike Against the Archive</h3>
+        </article>
+      </section>
+
+      <section class="archive">
+        <h2>Archive</h2>
+        <div class="row">
+          <span class="y mono">2024</span><span>Failing Forward</span><span class="c">ARTE</span
+          ><span class="d">Film</span><span>↗</span>
+        </div>
+        <div class="row">
+          <span class="y mono">Reel</span><span>This is Karma</span><span class="c">KarmaLab</span
+          ><span class="d">Showreel</span><span>↗</span>
+        </div>
+        <div class="row hover">
+          <span class="y mono">2018</span><span>Coup de cœur</span
+          ><span class="c">Bibliothèque historique</span><span class="d">Installation</span
+          ><span>↗</span> <img class="thumb" src="img/coup-de-coeur.jpg" alt="" />
+        </div>
+        <div class="row">
+          <span class="y mono">2017</span><span>Diabetes awareness</span
+          ><span class="c">Sanofi</span><span class="d">Installation</span><span>↗</span>
+        </div>
+        <div class="row">
+          <span class="y mono">Web</span><span>Peter Lindbergh</span
+          ><span class="c">Peter Lindbergh</span><span class="d">Website</span><span>↗</span>
+        </div>
+        <div class="row">
+          <span class="y mono">Web</span><span>Kenzo</span><span class="c">Kenzo</span
+          ><span class="d">Website</span><span>↗</span>
+        </div>
+        <div class="row">
+          <span class="y mono">Web</span><span>Madame C</span><span class="c">Madame C</span
+          ><span class="d">Website</span><span>↗</span>
+        </div>
+      </section>
+
+      <section class="foot">
+        <h2>Bring your <em>ideas</em>.</h2>
+        <img src="img/dog.png" alt="" />
+      </section>
+      <div class="small">
+        <span>start@karmalab.tech</span><span>Instagram</span><span>GitHub</span><span>Studio</span>
+      </div>
+    </div>
+
+    <!-- ============ PROJECT ============ -->
+    <div class="frame" id="project">
+      <nav class="nav">
+        <img class="logo" src="img/horizontal_logo.png" alt="KarmaLab" />
+        <div class="links">
+          <span>Work</span><span>Studio</span><span style="color: var(--lime)">Contact</span>
+        </div>
+      </nav>
+      <section class="phero">
+        <img class="cover" src="img/une-vie-en-france.jpg" alt="" />
+        <div class="scrim"></div>
+        <a class="pill fill play">▶ Play with sound</a>
+      </section>
+      <div class="ptitle"><h1>Une vie en France</h1></div>
+      <div class="facts">
+        <div>
+          <div class="k">Client</div>
+          <div class="v">Cinétévé</div>
+        </div>
+        <div>
+          <div class="k">Broadcaster</div>
+          <div class="v">France Télévisions</div>
+        </div>
+        <div>
+          <div class="k">Year</div>
+          <div class="v">2026</div>
+        </div>
+        <div>
+          <div class="k">Watch</div>
+          <div class="v" style="color: var(--lime)">External link ↗</div>
+        </div>
+      </div>
+      <div class="body">
+        <div class="mono" style="color: var(--ash); font-size: 13px">About</div>
+        <div>
+          <p class="lede">Short-form biopic series produced by Cinétévé for France Télévisions.</p>
+          <p class="ph" style="margin-top: 28px; font-size: 22px">
+            [2 to 3 short paragraphs: the brief, what KarmaLab built, how the pipeline worked.]
+          </p>
+        </div>
+      </div>
+      <div class="stills">
+        <img class="cover tall" src="img/une-vie-en-france-2.jpg" alt="" />
+        <img class="cover" src="img/une-vie-en-france.jpg" alt="" style="aspect-ratio: 16/9" />
+        <img
+          class="cover"
+          src="img/une-vie-en-france-2.jpg"
+          alt=""
+          style="aspect-ratio: 16/9; object-position: right"
+        />
+      </div>
+      <div class="credits">
+        <div class="mono" style="color: var(--ash); font-size: 13px">Credits</div>
+        <dl>
+          <dt>Production</dt>
+          <dd>Cinétévé</dd>
+          <dt>Broadcaster</dt>
+          <dd>France Télévisions</dd>
+          <dt>Pipeline &amp; production</dt>
+          <dd>KarmaLab</dd>
+          <dt class="ph">Role</dt>
+          <dd class="ph">Name</dd>
+        </dl>
+      </div>
+      <a class="next">
+        <img class="cover" src="img/women-in-ai.jpg" alt="" />
+        <div class="t">
+          <span>Next project</span>
+          <div>Women in AI</div>
+        </div>
+      </a>
+    </div>
+  </body>
+</html>

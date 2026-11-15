@@ -1,0 +1,102 @@
+/* Shared mockup base. Static exploration only, not production code. */
+:root {
+  --black: #000;
+  --ink: #0a0a0b;
+  --smoke: #141417;
+  --coal: #1c1c20;
+  --steel: #4a4a55;
+  --ash: #8a8a94;
+  --fog: #c6c6ce;
+  --bone: #ededef;
+  --pink: #fb48c4;
+  --lime: #85ff00;
+  --b1: rgba(255, 255, 255, 0.08);
+  --b2: rgba(255, 255, 255, 0.14);
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  background: var(--black);
+  color: var(--bone);
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.mono {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 400;
+}
+.frame {
+  width: 1440px;
+  position: relative;
+  overflow: hidden;
+  background: var(--black);
+}
+.frame + .frame {
+  margin-top: 80px;
+}
+.cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 2px solid var(--lime);
+  color: var(--lime);
+  border-radius: 999px;
+  padding: 10px 20px;
+  font-weight: 500;
+  font-size: 15px;
+  white-space: nowrap;
+}
+.pill.sm {
+  padding: 6px 14px;
+  font-size: 13px;
+}
+.pill.fill {
+  background: var(--lime);
+  color: #000;
+}
+.pill.ghost {
+  border-color: var(--b2);
+  color: var(--bone);
+}
+.ph {
+  color: var(--steel);
+  font-style: italic;
+}
+.nav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28px 40px;
+}
+.nav .links {
+  display: flex;
+  gap: 32px;
+  font-size: 15px;
+  font-weight: 400;
+}
+.logo {
+  height: 30px;
+  width: auto;
+}
