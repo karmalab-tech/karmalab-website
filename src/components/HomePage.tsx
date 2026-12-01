@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Showcase, type ShowcaseItem } from './kl/Showcase';
+import { Showcase, type ShowcaseItem, type ShowcaseLayout } from './kl/Showcase';
 import { FloatingChrome, DrawerMenu, ContactModal } from './kl/Chrome';
 import {
   SectionWhatWeDo,
@@ -18,6 +18,14 @@ interface HomePageProps {
 export default function HomePage({ showcase }: HomePageProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
+  // ?home=grid shows the featured projects as a grid instead of the hover panels.
+  // Read after mount: the page is static, so the server render is always 'panels'.
+  const [layout, setLayout] = useState<ShowcaseLayout>('panels');
+
+  useEffect(() => {
+    const value = new URLSearchParams(window.location.search).get('home');
+    if (value === 'grid') setLayout('grid');
+  }, []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -42,7 +50,7 @@ export default function HomePage({ showcase }: HomePageProps) {
       <FloatingChrome onOpenMenu={() => setMenuOpen(true)} onOpenContact={openContact} />
 
       <main style={{ position: 'relative' }}>
-        <Showcase items={showcase} onContact={openContact} />
+        <Showcase items={showcase} onContact={openContact} layout={layout} />
 
         <div className="relative bg-kl-black" style={{ zIndex: 5 }}>
           <SectionWhatWeDo />

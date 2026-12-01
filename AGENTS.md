@@ -169,7 +169,7 @@ In `src/data/projects.ts`, `video` is optional: give `image` instead (a still in
 
 ### Edit home page copy
 
-- **Showcase:** set `featured` in the project files (see above)
+- **Showcase:** set `featured` in the project files (see above). `/?home=grid` previews the featured projects as a grid (rows of 1, 2) instead of the default hover panels (`layout` prop of `Showcase`)
 - **Sections copy:** `src/components/kl/Sections.tsx` — each section has its data at the top of its function
 - **Contact info:** `src/components/kl/Chrome.tsx` → `CONTACTS` array (email, Instagram)
 
@@ -214,12 +214,12 @@ as shown above.
 
 ## Pages & routing
 
-| URL                         | Page           | Data source                        |
-| --------------------------- | -------------- | ---------------------------------- |
-| `/`                         | Home           | `HomePage.tsx` + featured projects |
-| `/projects`                 | All projects   | `src/data/projects.ts`             |
-| `/projects/<category-slug>` | Filtered list  | `categories[]` in `projects.ts`    |
-| `/projects/<project-slug>`  | One project    | `src/content/projects/<slug>.md`   |
+| URL                         | Page          | Data source                        |
+| --------------------------- | ------------- | ---------------------------------- |
+| `/`                         | Home          | `HomePage.tsx` + featured projects |
+| `/projects`                 | All projects  | `src/data/projects.ts`             |
+| `/projects/<category-slug>` | Filtered list | `categories[]` in `projects.ts`    |
+| `/projects/<project-slug>`  | One project   | `src/content/projects/<slug>.md`   |
 
 ---
 
