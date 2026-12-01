@@ -1,5 +1,4 @@
 import { KLIconButton } from './KLIconButton';
-import { KLMeta } from './KLMeta';
 import { IconClose, IconArrowUpRight } from './Icons';
 
 interface ContactModalProps {
@@ -20,34 +19,34 @@ export const ContactModal = ({ open, onClose }: ContactModalProps) => {
         onClick={onClose}
         className="fixed inset-0 z-90"
         style={{
-          background: 'rgba(0,0,0,.85)',
+          background: 'rgba(5,5,6,.82)',
           backdropFilter: 'blur(14px)',
           WebkitBackdropFilter: 'blur(14px)',
         }}
       />
 
       <div
-        className="fixed top-1/2 left-1/2 z-91 bg-kl-ink border border-white/14 rounded-xl p-8 pb-7 md:px-11 md:pt-11 md:pb-10"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Contact"
+        className="fixed top-1/2 left-1/2 z-91 bg-kl-ink p-8 pb-9 md:p-11"
         style={{
           transform: 'translate(-50%, -50%)',
-          width: 'min(560px, 92vw)',
-          boxShadow: '0 40px 120px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.06)',
+          width: 'min(580px, 92vw)',
+          borderRadius: 36,
+          boxShadow:
+            '0 40px 120px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.08), 0 0 0 1px rgba(255,255,255,.06)',
         }}
       >
-        <div className="flex justify-between items-start mb-12">
-          <div
-            className="font-sans font-light leading-none tracking-[-0.04em] text-kl-bone"
-            style={{ fontSize: 'clamp(36px, 5vw, 56px)' }}
-          >
-            Say hi.
-          </div>
-          <KLIconButton onClick={onClose} accent="pink" size={40} title="Close">
+        <div className="mb-10 flex items-start justify-between">
+          <div className="kl-display kl-chrome-text text-[clamp(56px,8vw,84px)]">Say hi.</div>
+          <KLIconButton onClick={onClose} size={44} title="Close">
             <IconClose size={18} stroke={2.2} />
           </KLIconButton>
         </div>
 
-        <div className="flex flex-col gap-0">
-          {CONTACTS.map((c, i) => (
+        <div className="flex flex-col gap-3">
+          {CONTACTS.map((c) => (
             <a
               key={c.label}
               href={c.href}
@@ -58,20 +57,14 @@ export const ContactModal = ({ open, onClose }: ContactModalProps) => {
                   (window as any).gtag('event', 'click_instagram');
                 }
               }}
-              className="flex justify-between items-center py-5.5 border-t border-white/8 no-underline text-kl-lime cursor-pointer gap-3 transition-colors duration-180"
-              style={{
-                borderBottom: i === CONTACTS.length - 1 ? '1px solid var(--border-1)' : 'none',
-              }}
-              onMouseEnter={(e) => {
-                (e.currentTarget as HTMLElement).style.color = 'var(--kl-pink)';
-              }}
-              onMouseLeave={(e) => {
-                (e.currentTarget as HTMLElement).style.color = 'var(--kl-lime)';
-              }}
+              className="group flex items-center justify-between gap-3 rounded-full bg-white/[0.04] px-6 py-4 text-kl-bone no-underline transition-colors duration-300 hover:bg-white/[0.08]"
             >
-              <KLMeta style={{ color: 'var(--kl-ash)' }}>{c.label}</KLMeta>
-              <div className="font-sans font-light text-[22px] tracking-[-0.02em]">{c.value}</div>
-              <IconArrowUpRight size={16} stroke={1.75} style={{ opacity: 0.5 }} />
+              <span className="text-[22px] font-[450] tracking-[-0.01em] transition-colors duration-300 group-hover:text-kl-pink">
+                {c.value}
+              </span>
+              <span className="flex items-center gap-2 text-sm text-kl-ash">
+                {c.label} <IconArrowUpRight size={15} />
+              </span>
             </a>
           ))}
         </div>

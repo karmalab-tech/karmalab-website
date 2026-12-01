@@ -1,0 +1,71 @@
+---
+/*
+ * /projects/<slug> serves two kinds of page:
+ *  - category pages (from src/data/projects.ts)
+ *  - project pages (one Markdown file each in src/content/projects/)
+ */
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import CategoryPage from '../../components/CategoryPage';
+import ProjectPage from '../../components/ProjectPage';
+import { categories } from '../../data/projects';
+import type { Category } from '../../data/projects';
+import type { ProjectEntry } from '../../lib/projectsContent';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  const clash = projects.find((p) => categories.some((c) => c.slug === p.id));
+  if (clash) {
+    throw new Error(
+      `Project "${clash.id}" uses the same URL as a category. Rename src/content/projects/${clash.id}.md`,
+    );
+  }
+  return [
+    ...categories.map((category) => ({
+      params: { slug: category.slug },
+      props: { kind: 'category' as const, category },
+    })),
+    ...projects.map((project) => ({
+      params: { slug: project.id },
+      props: { kind: 'project' as const, project },
+    })),
+  ];
+}
+
+type Props = { kind: 'category'; category: Category } | { kind: 'project'; project: ProjectEntry };
+
+const props = Astro.props as Props;
+const rendered = props.kind === 'project' ? await render(props.project) : null;
+const Content = rendered?.Content;
+const hasBody =
+  props.kind === 'project' &&
+  props.project.body
+    ?.trim()
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .trim();
+---
+
+{
+  props.kind === 'category' ? (
+    <Layout title={`KarmaLab - ${props.category.label}`} description={props.category.copy}>
+      <CategoryPage category={props.category} client:load />
+    </Layout>
+  ) : (
+    <Layout
+      title={`${props.project.data.title} - KarmaLab`}
+      description={props.project.data.summary}
+      ogImage={props.project.data.images[0].src}
+    >
+      <ProjectPage
+        client:load
+        slug={props.project.id}
+        title={props.project.data.title}
+        date={props.project.data.date}
+        link={props.project.data.link}
+        images={props.project.data.images}
+      >
+        {hasBody && Content && <Content />}
+      </ProjectPage>
+    </Layout>
+  )
+}

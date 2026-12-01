@@ -1,66 +1,19 @@
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { KLSectionNumber } from '../KLSectionNumber';
+import type { ReactNode } from 'react';
+import { KLHeading } from '../KLHeading';
 import { ParallaxImage } from '../ParallaxImage';
-import { KLButton } from '../KLButton';
-import { IconArrowRight } from '../Icons';
-
-const ParallaxVideo = ({
-  src,
-  speed = 0.15,
-  style,
-}: {
-  src: string;
-  speed?: number;
-  style?: CSSProperties;
-}) => {
-  const ref = useRef<HTMLVideoElement>(null);
-  const [offset, setOffset] = useState(0);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const update = () => {
-      const rect = (el.parentElement ?? el).getBoundingClientRect();
-      const center = rect.top + rect.height / 2 - window.innerHeight / 2;
-      setOffset(center * speed);
-    };
-    update();
-    window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', update);
-      window.removeEventListener('resize', update);
-    };
-  }, [speed]);
-
-  return (
-    <video
-      ref={ref}
-      src={src}
-      autoPlay
-      loop
-      muted
-      playsInline
-      style={{ ...style, transform: `translateY(${offset}px)`, willChange: 'transform' }}
-    />
-  );
-};
 
 const COPY: {
-  n: string;
   label: string;
   paragraphs: { className?: string; content: ReactNode }[];
 }[] = [
   {
-    n: '01',
     label: 'The problem',
     paragraphs: [
       {
         className: 'text-kl-bone pr-28 sm:pr-0',
         content: (
           <>
-            Most projects start from tools{' '}
-            <span className="text-kl-pink">instead of structure.</span>
+            Most projects start from tools <span className="kl-rim">instead of structure.</span>
           </>
         ),
       },
@@ -77,14 +30,13 @@ const COPY: {
     ],
   },
   {
-    n: '02',
     label: 'What we do',
     paragraphs: [
       {
         className: 'text-kl-bone',
         content: (
           <>
-            <span className="text-kl-pink">You come to us with an idea.</span>
+            <span className="kl-rim">You come to us with an idea.</span>
             <br />A film, a campaign, an exhibition, or a digital product.
           </>
         ),
@@ -115,33 +67,22 @@ const COPY: {
 export const SectionWhatWeDo = () => (
   <section
     id="what-we-do"
-    className="grid overflow-hidden bg-kl-black w-full relative z-5 grid-cols-[3fr_2fr] max-md:grid-cols-1"
+    className="relative z-5 grid w-full grid-cols-[3fr_2fr] overflow-hidden max-md:grid-cols-1"
   >
-    {/* Left: header + intro text + 2×2 discipline grid */}
-    <div className="sm:pt-24 sm:pb-24 pt-10 px-6 sm:px-16 md:px-24 relative">
-      <div className="absolute sm:hidden top-4 right-0 w-[30%] min-h-[100vw] pointer-events-none z-0">
+    {/* Left: two statements */}
+    <div className="relative px-6 pt-16 sm:px-16 sm:pt-28 sm:pb-24 md:px-24">
+      <div className="pointer-events-none absolute top-4 right-0 z-0 min-h-[100vw] w-[30%] sm:hidden">
         <ParallaxImage
           src={`${import.meta.env.BASE_URL}assets/shape_1.png`}
-          speed={0.2}
-          style={{
-            position: 'absolute',
-            top: '20px',
-            right: 0,
-            width: '100%',
-            height: '100%',
-            objectFit: 'contain',
-            objectPosition: 'right top',
-          }}
           float
+          className="absolute top-5 right-0 h-full w-full object-contain object-[right_top]"
         />
       </div>
 
-      {COPY.map(({ n, label, paragraphs }) => (
-        <div key={n}>
-          <div className="mb-6 sm:mb-12 relative z-1">
-            <KLSectionNumber n={n} label={label} />
-          </div>
-          <div className="mb-8 sm:mb-16 relative z-1 space-y-3 text-lg sm:text-xl font-sans font-light leading-normal">
+      {COPY.map(({ label, paragraphs }) => (
+        <div key={label} className="mb-14 sm:mb-24">
+          <KLHeading className="relative z-1 mb-6 sm:mb-10">{label}</KLHeading>
+          <div className="relative z-1 max-w-[34ch] space-y-3 text-[clamp(19px,1.7vw,24px)] leading-[1.45] font-[350] sm:max-w-[40ch]">
             {paragraphs.map(({ className, content }, i) => (
               <p key={i} className={className}>
                 {content}
@@ -152,21 +93,12 @@ export const SectionWhatWeDo = () => (
       ))}
     </div>
 
-    {/* Right: large image area, edge-to-edge on the right */}
+    {/* Right: floating chrome knot, edge to edge */}
     <div className="relative max-sm:hidden">
       <ParallaxImage
         src={`${import.meta.env.BASE_URL}assets/shape_1.png`}
-        speed={0.2}
-        style={{
-          position: 'absolute',
-          top: '20px',
-          right: 0,
-          width: '100%',
-          height: '100%',
-          objectFit: 'contain',
-          objectPosition: 'right top',
-        }}
         float
+        className="absolute top-5 right-0 h-full w-full object-contain object-[right_top]"
       />
     </div>
   </section>

@@ -19,6 +19,13 @@ export interface Project {
   video: string | VideoSources;
   /** When true, clicking the cell opens the video in a fullscreen modal. */
   modal?: boolean;
+  /** Longer cut to play in the modal instead of the grid loop (e.g. the showreel). */
+  modalVideo?: string | VideoSources;
+  /**
+   * Slug of the project's own page (a file in src/content/projects/).
+   * When set, clicking the cell opens /projects/<page> instead of the modal.
+   */
+  page?: string;
 }
 
 export interface Category {
@@ -42,6 +49,7 @@ export const categories: Category[] = [
         client: 'Failing Forward',
         title: 'Narrative short film distributed by ARTE - 2024',
         video: 'https://karmalab-cdn.s3.us-east-1.amazonaws.com/Failing_2.mp4',
+        page: 'failing-forward',
         modal: true,
       },
       {
@@ -54,12 +62,24 @@ export const categories: Category[] = [
         client: 'Women in AI',
         title: 'AI musical short film - 2026',
         video: 'https://karmalab-cdn.s3.us-east-1.amazonaws.com/Women_1.mp4',
+        page: 'women-in-ai',
         modal: true,
       },
       {
         client: 'Une vie en France',
         title: 'Short form biopic series produced by Cinétévé for France Télévisions - 2026',
         video: 'https://karmalab-cdn.s3.us-east-1.amazonaws.com/Kenzo_1.mp4',
+        page: 'une-vie-en-france',
+        modal: true,
+      },
+      {
+        client: 'This is Karma',
+        title: 'KarmaLab showreel',
+        video: 'https://karmalab-cdn.s3.us-east-1.amazonaws.com/karmalab_video_start.mp4',
+        modalVideo: {
+          high: 'https://karmalab-cdn.s3.us-east-1.amazonaws.com/karmalab_video_desktop.mp4',
+          low: 'https://karmalab-cdn.s3.us-east-1.amazonaws.com/karmalab_video_mobile.mp4',
+        },
         modal: true,
       },
     ],
@@ -75,6 +95,7 @@ export const categories: Category[] = [
         client: 'Strike Against the Archive',
         title: 'Exhibition at ADAGP - 2025',
         video: 'https://karmalab-cdn.s3.us-east-1.amazonaws.com/strike.mp4',
+        page: 'strike-against-the-archive',
         modal: true,
       },
       {

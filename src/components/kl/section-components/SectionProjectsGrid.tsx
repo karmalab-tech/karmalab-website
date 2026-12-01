@@ -4,6 +4,7 @@ import type { Project } from '../../../data/projects';
 import { KLIconButton } from '../KLIconButton';
 import { IconClose } from '../Icons';
 import { useVideoQuality, resolveVideoSrc } from '../../../lib/videoQuality';
+import { ripple } from '../../../lib/liquid';
 
 interface ProjectsGridProps {
   projects: Project[];
@@ -78,7 +79,11 @@ const VideoModal = ({ video, client, title, onClose }: VideoModalProps) => {
     return () => window.removeEventListener('keydown', onKey);
   }, [src, onClose]);
 
-  if (typeof document === 'undefined') return null;
+  // Portals only exist in the browser: render nothing until mounted so the
+  // server HTML and the first client render match.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  if (!mounted) return null;
   return createPortal(
     <>
       {/* Backdrop */}
@@ -87,7 +92,7 @@ const VideoModal = ({ video, client, title, onClose }: VideoModalProps) => {
         aria-hidden="true"
         className="fixed inset-0"
         style={{
-          background: 'rgba(0,0,0,.9)',
+          background: 'rgba(5,5,6,.9)',
           backdropFilter: 'blur(14px)',
           WebkitBackdropFilter: 'blur(14px)',
           opacity: src ? 1 : 0,
@@ -115,14 +120,14 @@ const VideoModal = ({ video, client, title, onClose }: VideoModalProps) => {
       >
         {/* Close button sits above the video */}
         <div className="flex justify-end mb-3">
-          <KLIconButton onClick={onClose} accent="pink" size={40} title="Close video">
+          <KLIconButton onClick={onClose} size={44} title="Close video">
             <IconClose size={18} stroke={2.2} />
           </KLIconButton>
         </div>
 
         {/* Video — aspect-ratio container ensures correct size even before/after load */}
         <div
-          className="relative w-full rounded-2xl overflow-hidden bg-kl-black"
+          className="relative w-full rounded-[28px] overflow-hidden bg-kl-void"
           style={{ aspectRatio: '16 / 9', boxShadow: '0 40px 120px rgba(0,0,0,.8)' }}
         >
           <video
@@ -130,22 +135,20 @@ const VideoModal = ({ video, client, title, onClose }: VideoModalProps) => {
             src={src ?? undefined}
             autoPlay
             playsInline
-            loop
+            controls
             className="absolute inset-0 w-full h-full block"
           />
-          {client || title ? (
-            <div
-              className="absolute bottom-0 left-0 w-full text-white font-sans text-sm"
-              style={{
-                padding: '60px 16px 12px',
-                background: 'linear-gradient(0deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 100%)',
-              }}
-            >
-              {client && <div className="font-bold text-[18px] mb-1">{client}</div>}
-              {title && <div>{title}</div>}
-            </div>
-          ) : null}
         </div>
+        {client || title ? (
+          <div className="mt-5 flex flex-wrap items-baseline gap-x-5 gap-y-1">
+            {client && (
+              <div className="kl-display kl-chrome-text text-[clamp(30px,3.4vw,48px)]">
+                {client}
+              </div>
+            )}
+            {title && <div className="text-[17px] text-kl-fog">{title}</div>}
+          </div>
+        ) : null}
       </div>
     </>,
     document.body,
@@ -211,60 +214,88 @@ const LazyGridVideo = ({ video }: { video: Project['video'] }) => {
 export const SectionProjectsGrid = ({ projects }: ProjectsGridProps) => {
   const [activeProject, setActiveProject] = useState<Project | null>(null);
 
-  const activeVideo = activeProject?.video ?? null;
+  const activeVideo = activeProject?.modalVideo ?? activeProject?.video ?? null;
 
   const layout = getLayout(projects.length);
   const gridCells = buildCells(projects, layout);
 
   return (
     <>
-      <section aria-label="Projects" className="relative bg-kl-black">
+      <section aria-label="Projects" className="relative">
         <div
-          className="grid gap-0.75 [grid-template-columns:1fr] md:[grid-template-columns:var(--grid-cols)]"
+          className="grid gap-2 p-2 [grid-template-columns:1fr] md:[grid-template-columns:var(--grid-cols)]"
           style={{ '--grid-cols': getGridCols(layout) } as React.CSSProperties}
         >
           {gridCells.map((cell, i) => {
-            const clickable = Boolean(cell?.modal && cell?.video);
+            if (!cell) {
+              return (
+                <div
+                  key={i}
+                  aria-hidden
+                  className="hidden md:block"
+                  style={{ aspectRatio: '16 / 9' }}
+                />
+              );
+            }
+            const toPage = Boolean(cell.page);
+            const clickable = toPage || Boolean(cell.modal && cell.video);
+            const label = [cell.client, cell.title].filter(Boolean).join(', ');
+            const inner = (
+              <>
+                <div className="absolute inset-0 transition-transform duration-[1200ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.05]">
+                  {cell.video && <LazyGridVideo video={cell.video} />}
+                </div>
+                <div
+                  aria-hidden
+                  className="absolute inset-0 opacity-70 transition-opacity duration-500 group-hover:opacity-100"
+                  style={{
+                    background: 'linear-gradient(180deg, rgba(5,5,6,0) 45%, rgba(5,5,6,.85) 100%)',
+                  }}
+                />
+                <div className="absolute inset-x-0 bottom-0 flex translate-y-2 items-end justify-between gap-4 p-4 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 max-md:translate-y-0 max-md:opacity-100 md:p-5">
+                  <span className="kl-display kl-chrome-text kl-on-media text-[clamp(24px,2.2vw,34px)]">
+                    {cell.client}
+                  </span>
+                </div>
+              </>
+            );
+            const cls =
+              'group relative block overflow-hidden rounded-[22px] bg-kl-smoke no-underline outline-none focus-visible:ring-2 focus-visible:ring-kl-pink';
+            const style = { aspectRatio: '16 / 9' } as React.CSSProperties;
+            const onEnter = (e: React.MouseEvent<HTMLElement>) =>
+              ripple(e.currentTarget.firstElementChild as HTMLElement);
+            if (toPage) {
+              return (
+                <a
+                  key={i}
+                  href={`/projects/${cell.page}`}
+                  aria-label={label}
+                  className={cls}
+                  style={style}
+                  onMouseEnter={onEnter}
+                >
+                  {inner}
+                </a>
+              );
+            }
             return (
               <div
                 key={i}
-                onClick={() => {
-                  if (clickable) setActiveProject(cell!);
-                }}
-                aria-label={clickable ? `Play ${cell!.title}` : undefined}
+                onClick={() => clickable && setActiveProject(cell)}
+                onMouseEnter={onEnter}
+                aria-label={clickable ? `Play ${label}` : undefined}
                 role={clickable ? 'button' : undefined}
                 tabIndex={clickable ? 0 : undefined}
-                onKeyDown={
-                  clickable
-                    ? (e) => {
-                        if (e.key === 'Enter' || e.key === ' ') setActiveProject(cell!);
-                      }
-                    : undefined
-                }
-                className={`relative overflow-hidden outline-none${cell === null ? ' hidden md:block' : ''}`}
-                style={{
-                  aspectRatio: '16 / 9',
-                  background: '#000',
-                  cursor: clickable ? 'pointer' : 'default',
-                  transition: 'filter 200ms ease',
-                  filter: 'brightness(0.8) saturate(0.8)',
+                onKeyDown={(e) => {
+                  if (clickable && (e.key === 'Enter' || e.key === ' ')) {
+                    e.preventDefault();
+                    setActiveProject(cell);
+                  }
                 }}
-                onMouseEnter={(e) => {
-                  if (cell)
-                    (e.currentTarget as HTMLElement).style.filter = 'brightness(1.2) saturate(1)';
-                }}
-                onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLElement).style.filter = 'brightness(0.8) saturate(0.8)';
-                }}
-                onFocus={(e) => {
-                  if (clickable)
-                    (e.currentTarget as HTMLElement).style.outline = '2px solid var(--kl-lime)';
-                }}
-                onBlur={(e) => {
-                  (e.currentTarget as HTMLElement).style.outline = 'none';
-                }}
+                className={cls}
+                style={{ ...style, cursor: clickable ? 'pointer' : 'default' }}
               >
-                {cell?.video && <LazyGridVideo video={cell.video} />}
+                {inner}
               </div>
             );
           })}
