@@ -73,7 +73,7 @@ export const KLButton = ({
   };
   const sharedProps = {
     className:
-      'inline-flex items-center no-underline whitespace-nowrap rounded-pill cursor-pointer font-sans font-medium',
+      'inline-flex items-center no-underline whitespace-nowrap cursor-pointer font-sans font-medium',
     onMouseEnter: () => setH(true),
     onMouseLeave: () => {
       setH(false);

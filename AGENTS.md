@@ -68,13 +68,13 @@ public/
 ```
 
 Buttons use `accent="lime"` for interactive CTAs and `accent="pink"` for contact/identity actions.
-Buttons are pills (999px). Everything else (images, video, modals, panels) has square corners.
+Everything has square corners, buttons included.
 
 **Hard rules:**
 
 - No numbering (`01`, `§ 02`) and no small titles or eyebrows above titles.
 - No cards or bordered boxes around content; group with spacing.
-- No rounded corners outside buttons, no glow or large drop shadows.
+- No rounded corners anywhere, no glow or large drop shadows.
 
 ---
 
@@ -93,7 +93,7 @@ Buttons are pills (999px). Everything else (images, video, modals, panels) has s
 
 ### `KLIconButton`
 
-Round pill button for icons (burger, close, slider arrows).
+Square button for icons (burger, close, slider arrows).
 
 ```tsx
 <KLIconButton onClick={fn} accent="pink" size={48} title="Open menu">

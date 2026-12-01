@@ -12,7 +12,7 @@ The live visual language below is kept as-is, with these rules applied everywher
 
 - **No numbering and no small titles above titles.** Section labels (`THE PROBLEM`, `HOW IT WORKS`, `FOR WHOM`, `WHO WE ARE`, `OPEN SOURCE`), the `Our clients` eyebrow, the `01/02/03` numbers on cards, categories and drawer links, and the `Email`/`Instagram` labels in the contact modal are gone. `KLSectionNumber`, `KLEyebrow` and `KLMeta` were deleted.
 - **No cards around elements.** The bordered "For whom" grid, the bordered "How it works" cards and the outlined tag pills on category pages are now plain content on black. `KLBorderedGrid` and `KLTag` were deleted.
-- **No rounded corners and no oversized shadows.** Removed from the contact modal, video modal, CTA image and drawer, and the hover glows on buttons are gone. Buttons keep their pill shape.
+- **No rounded corners and no oversized shadows.** Removed from the contact modal, video modal, CTA image and drawer, and the hover glows on buttons are gone. Buttons are square too.
 
 Structure changes:
 

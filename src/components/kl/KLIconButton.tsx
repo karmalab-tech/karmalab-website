@@ -27,7 +27,7 @@ export const KLIconButton = ({
       onClick={onClick}
       title={title}
       aria-label={title}
-      className="inline-flex items-center justify-center rounded-pill cursor-pointer"
+      className="inline-flex items-center justify-center cursor-pointer"
       onMouseEnter={() => setH(true)}
       onMouseLeave={() => {
         setH(false);
