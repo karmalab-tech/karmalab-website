@@ -1,52 +1,38 @@
 ---
 title: Default Settings
 date: '2026'
-summary: A collective, consented dataset to measure and reduce bias in AI-generated images.
+summary: Whatever you add to your prompt, AI image models fall back to the same default person.
 featured: 2
-posterPosition: 'left center'
 link:
-  href: https://unbias.karmalab.tech
+  href: https://unbias.karmalab.tech/experience
   label: Open the project
 images:
   - {
-      src: /projects/default-settings/cover.jpg,
-      alt: 'Everyday, we create more images with Gen AI. These images are not neutral: a grid of near-identical AI-generated portraits',
+      src: /projects/default-settings/grid-person.jpg,
+      alt: Fifteen near-identical portraits generated from the prompt “Create a photo of a person.”,
     }
   - {
-      src: /projects/default-settings/home.jpg,
-      alt: The live dashboard showing people represented so far,
+      src: /projects/default-settings/grid-doctor.jpg,
+      alt: The prompt “Create a photo of a middle-aged Asian doctor.” and fifteen near-identical male doctors,
     }
   - {
-      src: /projects/default-settings/installation.jpg,
-      alt: The full-screen installation view with its QR code,
+      src: /projects/default-settings/grid-teacher.jpg,
+      alt: The prompt “Create a photo of a young Black teacher.” and fifteen near-identical women,
     }
   - {
-      src: /projects/default-settings/about.jpg,
-      alt: The about page explaining how contributions work,
-    }
-  - {
-      src: /projects/default-settings/home-fr.jpg,
-      alt: The dashboard in French,
-      Paramètres par défaut,
+      src: /projects/default-settings/grid-parent.jpg,
+      alt: The prompt “Create a photo of a young white parent.” and fifteen images of mothers holding a baby,
     }
 ---
 
-Generative image models now take part in how people are pictured. Their picture of society is not neutral: ask for a neutral prompt and the same faces, bodies and settings tend to come back.
+Everyday, we create more images with generative AI. These images are not neutral.
 
-_Default Settings_ (_Paramètres par défaut_ in French) is a cultural, open-source initiative started by KarmaLab. It asks whether we can **measure** this bias, collectively **build** better representation data, **adapt** open models, and measure again.
+When you prompt an image model, it doesn't give you a random person. It gives you the most average one, even if you ask many, many times. Ask for _a person_ fifteen times and the same young, healthy, perfect faces come back.
 
-## The platform
+## The experience
 
-This platform is the collecting step. People contribute their own photos, or photos of people who gave permission, describe who is visible, and a real person reviews every image before it joins the dataset. The first milestone is 10,000 people represented.
+_Default Settings_ (_Paramètres par défaut_ in French) lets you try it for yourself. Start from **“Create a photo of a person.”**, then refine the prompt one step at a time: an age, an origin, a profession, a gender. Every prompt was run fifteen times in a row with the same image model.
 
-- **Upload** a photo with one to four clearly visible adults.
-- **Identify** the people in it. Nothing is recognised or matched.
-- **Describe** how each person is represented: age, skin tone on the Monk scale, gender, body and visible assistive devices.
-- **Consent** explicitly. Public display is a separate, optional choice.
-- **Human review:** a moderator checks every image before it counts.
+Each word you add removes one bias. Everything left unsaid still falls back to the default: name a profession and the model picks a gender for you, name an age or an origin and the faces, bodies and settings still converge on one look.
 
-No account is needed, contributed photos stay private, and the public site only ever shows aggregate counts.
-
-## What we built
-
-A website in English and French with a live public dashboard, a full-screen installation mode with a QR code for exhibitions, and moderation and admin tools. All the code is open source under the MIT license: [github.com/karmalab-tech/unbias-platform-app](https://github.com/karmalab-tech/unbias-platform-app).
+It runs online and as a full-screen, touch-first installation for exhibitions.
