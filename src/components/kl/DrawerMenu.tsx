@@ -1,5 +1,6 @@
 import { KLIconButton } from './KLIconButton';
 import { KLButton } from './KLButton';
+import { HEADER_HEIGHT } from './FloatingChrome';
 import { IconClose, IconArrowRight, IconArrowUpRight } from './Icons';
 
 interface DrawerMenuLink {
@@ -34,7 +35,7 @@ function handleNavClick(e: React.MouseEvent, link: DrawerMenuLink, onClose: () =
       const el = document.getElementById(link.id);
       if (el) {
         window.scrollTo({
-          top: el.getBoundingClientRect().top + window.scrollY - 48,
+          top: el.getBoundingClientRect().top + window.scrollY - HEADER_HEIGHT,
           behavior: 'smooth',
         });
         return;

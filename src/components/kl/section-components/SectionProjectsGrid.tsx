@@ -59,7 +59,7 @@ function getGridCols(layout: GridLayout): string {
 }
 
 interface VideoModalProps {
-  video: Project['video'] | null;
+  video: Project['video'] | Project['modalVideo'] | null;
   client: string | null;
   title: string | null;
   onClose: () => void;
@@ -162,7 +162,7 @@ export const VideoModal = ({ video, client, title, onClose }: VideoModalProps) =
  * plays/pauses as it enters/leaves view — so a page with a dozen clips never
  * downloads more than what's actually on (or about to be on) screen.
  */
-const LazyGridVideo = ({ video }: { video: Project['video'] }) => {
+export const LazyGridVideo = ({ video }: { video: NonNullable<Project['video']> }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [hasEntered, setHasEntered] = useState(false);
@@ -272,7 +272,16 @@ export const SectionProjectsGrid = ({ projects }: ProjectsGridProps) => {
                   (e.currentTarget as HTMLElement).style.outline = 'none';
                 }}
               >
-                {cell?.video && <LazyGridVideo video={cell.video} />}
+                {cell?.video ? (
+                  <LazyGridVideo video={cell.video} />
+                ) : cell?.image ? (
+                  <img
+                    src={cell.image}
+                    alt=""
+                    loading="lazy"
+                    className="absolute inset-0 w-full h-full object-cover"
+                  />
+                ) : null}
               </Tag>
             );
           })}

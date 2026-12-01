@@ -13,7 +13,6 @@ export async function getShowcase(): Promise<ShowcaseItem[]> {
     .map((p) => ({
       slug: p.id,
       title: p.data.title,
-      date: p.data.date,
       summary: p.data.summary,
       poster: p.data.images[0].src,
       video: p.data.video,

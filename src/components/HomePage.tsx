@@ -18,14 +18,6 @@ interface HomePageProps {
 export default function HomePage({ showcase }: HomePageProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > window.innerHeight * 0.3);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -47,11 +39,7 @@ export default function HomePage({ showcase }: HomePageProps) {
 
   return (
     <>
-      <FloatingChrome
-        onOpenMenu={() => setMenuOpen(true)}
-        onOpenContact={openContact}
-        scrolled={scrolled}
-      />
+      <FloatingChrome onOpenMenu={() => setMenuOpen(true)} onOpenContact={openContact} />
 
       <main style={{ position: 'relative' }}>
         <Showcase items={showcase} onContact={openContact} />

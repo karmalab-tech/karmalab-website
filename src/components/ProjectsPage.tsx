@@ -47,14 +47,6 @@ function CategorySection({ category, index }: { category: Category; index: numbe
 export default function ProjectsPage() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 80);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -71,12 +63,7 @@ export default function ProjectsPage() {
 
   return (
     <>
-      <FloatingChrome
-        onOpenMenu={() => setMenuOpen(true)}
-        onOpenContact={openContact}
-        scrolled={scrolled}
-        startHidden={false}
-      />
+      <FloatingChrome onOpenMenu={() => setMenuOpen(true)} onOpenContact={openContact} />
 
       <main className="relative z-2">
         {/* Page header */}

@@ -195,6 +195,8 @@
 /* ---------- Base ---------- */
 html {
   margin: 0;
+  /* keep #anchors clear of the fixed 72px header */
+  scroll-padding-top: 72px;
   background: #000;
   overflow-x: clip;
 }
@@ -348,12 +350,4 @@ section[id] {
   line-height: 1.35;
   padding-left: 0.8em;
   border-left: 2px solid var(--kl-pink);
-}
-
-/* Carousel track: scrollable without a visible scrollbar */
-.kl-snap {
-  scrollbar-width: none;
-}
-.kl-snap::-webkit-scrollbar {
-  display: none;
 }

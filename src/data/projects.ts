@@ -14,9 +14,11 @@ export interface Project {
   title?: string;
   /**
    * Path or URL to an MP4 for the projects grid, or a `{ high, low }` pair for
-   * network-adaptive loading. If omitted the cell renders empty (black).
+   * network-adaptive loading. Projects without a clip use `image` instead.
    */
-  video: string | VideoSources;
+  video?: string | VideoSources;
+  /** Still image for projects without a video clip (and poster frame for those with one). */
+  image?: string;
   /** When true, clicking the cell opens the video in a fullscreen modal. */
   modal?: boolean;
   /** Longer cut to play in the modal instead of the grid loop (e.g. the showreel). */
@@ -26,6 +28,8 @@ export interface Project {
    * When set, clicking the cell opens /projects/<page> instead of the modal.
    */
   page?: string;
+  /** Listed first on the projects page (most recent work) */
+  pinned?: boolean;
 }
 
 export interface Category {
@@ -91,6 +95,20 @@ export const categories: Category[] = [
     copy: 'For exhibitions, public spaces, and events combining visuals, interaction, and spatial design.',
     tags: ['Projection mapping', 'Realtime visuals', 'Design'],
     projects: [
+      {
+        client: 'Mayer Relles',
+        title: 'Interactive conversation with a Holocaust survivor - 2026',
+        image: '/projects/mayer-relles/frame-portrait.jpg',
+        page: 'mayer-relles',
+        pinned: true,
+      },
+      {
+        client: 'Default Settings',
+        title: 'Interactive experience revealing the bias of AI image models - 2026',
+        image: '/projects/default-settings/grid-person.jpg',
+        page: 'default-settings',
+        pinned: true,
+      },
       {
         client: 'Strike Against the Archive',
         title: 'Exhibition at ADAGP - 2025',

@@ -1,7 +1,6 @@
 ---
 title: Default Settings
-date: '2026'
-summary: Whatever you add to your prompt, AI image models fall back to the same default person.
+summary: An interactive experience revealing the bias of AI image models.
 featured: 2
 link:
   href: https://unbias.karmalab.tech/experience

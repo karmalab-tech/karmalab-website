@@ -4,11 +4,12 @@ import { useVideoQuality, resolveVideoSrc } from '../../lib/videoQuality';
 import { KLButton } from './KLButton';
 import { VideoModal } from './section-components/SectionProjectsGrid';
 import { IconArrowRight } from './Icons';
+import { HEADER_HEIGHT } from './FloatingChrome';
 
 export interface ShowcaseItem {
   slug: string;
   title: string;
-  date?: string;
+  /** Short line shown under the title */
   summary?: string;
   poster: string;
   video?: string | VideoSources;
@@ -87,9 +88,14 @@ export const Showcase = ({ items, onContact }: ShowcaseProps) => {
   };
 
   return (
-    <section id="work" aria-label="Selected projects" className="relative bg-kl-black">
+    <section
+      id="work"
+      aria-label="Selected projects"
+      className="relative bg-kl-black"
+      style={{ paddingTop: HEADER_HEIGHT }}
+    >
       <div
-        className="flex gap-0.75 h-[calc(100dvh-120px)] min-h-[520px] max-md:flex-col max-md:h-auto max-md:min-h-0 max-md:pt-24"
+        className="flex gap-0.75 h-[calc(100dvh-72px-120px)] min-h-[480px] max-md:flex-col max-md:h-auto max-md:min-h-0"
         onMouseLeave={() => setHovered(null)}
       >
         {items.map((p, i) => (
@@ -137,14 +143,11 @@ export const Showcase = ({ items, onContact }: ShowcaseProps) => {
               >
                 {p.title}
               </h2>
-              <div className="mt-3 flex items-baseline gap-4 font-sans font-light text-kl-fog text-[clamp(15px,1.15vw,18px)]">
-                {p.date && <span className="shrink-0 text-kl-bone">{p.date}</span>}
-                {p.summary && (
-                  <span className="min-w-0 truncate opacity-0 transition-opacity duration-300 group-hover:opacity-100 max-md:whitespace-normal max-md:opacity-100">
-                    {p.summary}
-                  </span>
-                )}
-              </div>
+              {p.summary && (
+                <p className="mt-3 mb-0 max-w-[46ch] font-sans font-light text-kl-fog text-[clamp(15px,1.15vw,18px)] leading-snug line-clamp-2">
+                  {p.summary}
+                </p>
+              )}
             </div>
           </a>
         ))}

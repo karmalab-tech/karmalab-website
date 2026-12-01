@@ -10,14 +10,6 @@ interface CategoryPageProps {
 export default function CategoryPage({ category }: CategoryPageProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 80);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -39,12 +31,7 @@ export default function CategoryPage({ category }: CategoryPageProps) {
 
   return (
     <>
-      <FloatingChrome
-        onOpenMenu={() => setMenuOpen(true)}
-        onOpenContact={openContact}
-        scrolled={scrolled}
-        startHidden={true}
-      />
+      <FloatingChrome onOpenMenu={() => setMenuOpen(true)} onOpenContact={openContact} />
 
       <main className="relative z-2 flex min-h-screen">
         {/* Left half: info */}

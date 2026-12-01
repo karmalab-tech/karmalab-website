@@ -1,7 +1,6 @@
 ---
 title: Mayer Relles
-date: '2026'
-summary: An interactive conversation with a Holocaust survivor, rebuilt from his own recorded testimony.
+summary: An interactive conversation with a Holocaust survivor, built from his own recorded testimony.
 featured: 1
 link:
   href: https://mayerrelles.com

@@ -112,12 +112,11 @@ Create `src/content/projects/<slug>.md`. The file name is the URL (`/projects/<s
 ```md
 ---
 title: Project title
-date: '2026' # optional
-summary: One line, shown on the home showcase and in social cards.
+summary: One short line about the project, shown under the title (home showcase and project page).
 link: # optional: the "Open the project" button
   href: https://...
   label: Open the project
-images: # one image = a still, several = a slider
+images: # shown as a grid on the right: rows of 1, 2, 1, 2… (16:9, cropped to fit)
   - { src: /projects/<slug>/still-1.jpg, alt: Describe the image }
 featured: 1 # optional: 1, 2 or 3 puts it on the home page, in that order
 video: https://karmalab-cdn.s3.us-east-1.amazonaws.com/clip.mp4 # optional: home showcase loop
@@ -132,6 +131,8 @@ Paragraphs...
 ```
 
 For a home showcase entry **without a page** (like the "This is Karma" showreel), set `page: false` and give it a `modalVideo`: clicking it plays that video in a modal, and no `/projects/<slug>` page is built. See `src/content/projects/this-is-karma.md`.
+
+The project page puts the text on the left and the image grid on the right. The split between them is measured on load so both columns end up about the same height; whichever is shorter stays sticky while the other scrolls.
 
 Images go in `public/projects/<slug>/`. To link a grid video to its page, add `page: '<slug>'` to its entry in `src/data/projects.ts`.
 
@@ -157,6 +158,18 @@ Edit `src/data/projects.ts`. Find the right category in `categories[]` and add t
 ```
 
 Put real project images in `public/projects/<project-slug>/`.
+
+### Projects without a video clip
+
+In `src/data/projects.ts`, `video` is optional: give `image` instead (a still in `public/projects/…`). Set `pinned: true` to list a project first on the projects page.
+
+### Projects page options
+
+`/projects-options/a`, `/b` and `/c` are temporary previews of three designs for `/projects` (index list, grid with filters, by category), built from `src/lib/allProjects.ts`. Remove `src/pages/projects-options/` and `src/components/ProjectsOptions.tsx` once one is chosen and moved to `/projects`.
+
+### Header
+
+`FloatingChrome` is a fixed black bar (`HEADER_HEIGHT`, 72px) with the logo centred. Pages offset their content by `HEADER_HEIGHT`.
 
 ### Edit home page copy
 
