@@ -163,10 +163,6 @@ Put real project images in `public/projects/<project-slug>/`.
 
 In `src/data/projects.ts`, `video` is optional: give `image` instead (a still in `public/projects/…`). Set `pinned: true` to list a project first on the projects page.
 
-### Projects page options
-
-`/projects-options/a`, `/b` and `/c` are temporary previews of three designs for `/projects` (index list, grid with filters, by category), built from `src/lib/allProjects.ts`. Remove `src/pages/projects-options/` and `src/components/ProjectsOptions.tsx` once one is chosen and moved to `/projects`.
-
 ### Header
 
 `FloatingChrome` is a fixed black bar (`HEADER_HEIGHT`, 72px) with the logo centred. Pages offset their content by `HEADER_HEIGHT`.
@@ -221,8 +217,8 @@ as shown above.
 | URL                         | Page           | Data source                        |
 | --------------------------- | -------------- | ---------------------------------- |
 | `/`                         | Home           | `HomePage.tsx` + featured projects |
-| `/projects`                 | All categories | `src/data/projects.ts`             |
-| `/projects/<category-slug>` | One category   | `categories[]` in `projects.ts`    |
+| `/projects`                 | All projects   | `src/data/projects.ts`             |
+| `/projects/<category-slug>` | Filtered list  | `categories[]` in `projects.ts`    |
 | `/projects/<project-slug>`  | One project    | `src/content/projects/<slug>.md`   |
 
 ---
