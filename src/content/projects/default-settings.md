@@ -3,11 +3,15 @@ title: Default Settings
 date: '2026'
 summary: A collective, consented dataset to measure and reduce bias in AI-generated images.
 featured: 2
-posterPosition: '4% 50%'
+posterPosition: 'left center'
 link:
-  href: https://unbias-ai.fly.dev
+  href: https://unbias.karmalab.tech
   label: Open the project
 images:
+  - {
+      src: /projects/default-settings/cover.jpg,
+      alt: 'Everyday, we create more images with Gen AI. These images are not neutral: a grid of near-identical AI-generated portraits',
+    }
   - {
       src: /projects/default-settings/home.jpg,
       alt: The live dashboard showing people represented so far,

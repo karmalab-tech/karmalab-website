@@ -4,7 +4,7 @@ date: '2026'
 summary: An interactive conversation with a Holocaust survivor, rebuilt from his own recorded testimony.
 featured: 1
 link:
-  href: https://mayer-relles-avatar.fly.dev
+  href: https://mayerrelles.com
   label: Open the project
 images:
   - { src: /projects/mayer-relles/cover.jpg, alt: Mayer Relles looking up from a book }
