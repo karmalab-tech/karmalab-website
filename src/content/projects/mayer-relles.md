@@ -7,21 +7,19 @@ link:
   href: https://mayerrelles.com
   label: Open the project
 images:
-  - {
-      src: /projects/mayer-relles/frame-chair.jpg,
-      alt: Mayer Relles speaking in an armchair in front of a bookcase,
-    }
+  - { src: /projects/mayer-relles/frame-portrait.jpg, alt: Mayer Relles speaking in his armchair }
   - {
       src: /projects/mayer-relles/archive.jpg,
       alt: Four archive photographs of Mayer Relles and his family,
     }
+  - { src: /projects/mayer-relles/frame-tape.jpg, alt: Mayer Relles holding a cassette recorder }
   - {
-      src: /projects/mayer-relles/frame-photo.jpg,
-      alt: Mayer's hand wiping the glass of a family photograph on a bookshelf,
+      src: /projects/mayer-relles/frame-album.jpg,
+      alt: Mayer Relles looking through a family photo album,
     }
   - {
-      src: /projects/mayer-relles/frame-glasses.jpg,
-      alt: Mayer Relles adjusting his glasses in his armchair,
+      src: /projects/mayer-relles/frame-coat.jpg,
+      alt: Mayer Relles holding up an old coat on a hanger,
     }
 ---
 
