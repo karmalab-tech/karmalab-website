@@ -106,12 +106,23 @@ export default function ProjectsPage({ initialFilter = null }: ProjectsPageProps
       <FloatingChrome onOpenMenu={() => setMenuOpen(true)} onOpenContact={openContact} />
 
       <main className="relative z-2" style={{ paddingTop: HEADER_HEIGHT }}>
-        <h1
-          className="font-sans font-light leading-[1.02] tracking-[-0.03em] text-kl-bone m-0 px-6 pt-12 pb-10 md:px-12 md:pt-16 md:pb-14"
-          style={{ fontSize: 'clamp(44px, 7vw, 104px)' }}
-        >
-          Our projects
-        </h1>
+        {/* Title row: the selected category (or "Our projects"), its description on the right */}
+        <div className="grid items-end gap-x-12 gap-y-5 px-6 pt-12 pb-10 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] md:px-12 md:pt-16 md:pb-14">
+          <h1
+            className="font-sans font-light leading-[1.02] tracking-[-0.03em] text-kl-bone m-0"
+            style={{ fontSize: 'clamp(44px, 7vw, 104px)' }}
+          >
+            {current ? current.label : 'Our projects'}
+          </h1>
+          {current && (
+            <p
+              className="m-0 max-w-[40ch] font-sans font-light text-kl-fog md:pb-3"
+              style={{ fontSize: 'clamp(17px, 1.4vw, 20px)' }}
+            >
+              {current.copy}
+            </p>
+          )}
+        </div>
 
         <div className="px-6 md:px-12 pb-24">
           <div className="flex flex-wrap gap-2">
@@ -129,15 +140,6 @@ export default function ProjectsPage({ initialFilter = null }: ProjectsPageProps
               </button>
             ))}
           </div>
-
-          {current && (
-            <p
-              className="mt-6 mb-0 max-w-[60ch] font-sans font-light text-kl-fog"
-              style={{ fontSize: 'clamp(17px, 1.4vw, 20px)' }}
-            >
-              {current.copy}
-            </p>
-          )}
 
           <div className="mt-10 grid gap-x-3 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {shown.map((p) => (
