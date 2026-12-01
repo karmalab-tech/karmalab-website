@@ -2,7 +2,6 @@
 title: Women in AI
 date: '2026'
 summary: AI musical short film.
-featured: 2
 video: https://karmalab-cdn.s3.us-east-1.amazonaws.com/Women_1.mp4
 # TODO(link): replace with the real page
 link:

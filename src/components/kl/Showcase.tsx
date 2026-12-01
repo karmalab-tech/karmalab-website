@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { VideoSources } from '../../data/projects';
 import { useVideoQuality, resolveVideoSrc } from '../../lib/videoQuality';
 import { KLButton } from './KLButton';
+import { VideoModal } from './section-components/SectionProjectsGrid';
 import { IconArrowRight } from './Icons';
 
 export interface ShowcaseItem {
@@ -11,6 +12,11 @@ export interface ShowcaseItem {
   summary?: string;
   poster: string;
   video?: string | VideoSources;
+  /** false: no project page, clicking plays `modalVideo` (or `video`) in a modal */
+  hasPage: boolean;
+  /** CSS object-position for the poster image */
+  posterPosition?: string;
+  modalVideo?: string | VideoSources;
 }
 
 interface ShowcaseProps {
@@ -19,7 +25,15 @@ interface ShowcaseProps {
 }
 
 /** Muted loop that only plays while on screen. */
-const PanelVideo = ({ video, poster }: { video?: string | VideoSources; poster: string }) => {
+const PanelVideo = ({
+  video,
+  poster,
+  posterPosition,
+}: {
+  video?: string | VideoSources;
+  poster: string;
+  posterPosition?: string;
+}) => {
   const ref = useRef<HTMLVideoElement>(null);
   const quality = useVideoQuality();
 
@@ -35,7 +49,14 @@ const PanelVideo = ({ video, poster }: { video?: string | VideoSources; poster: 
   }, []);
 
   if (!video) {
-    return <img src={poster} alt="" className="absolute inset-0 w-full h-full object-cover" />;
+    return (
+      <img
+        src={poster}
+        alt=""
+        className="absolute inset-0 w-full h-full object-cover"
+        style={{ objectPosition: posterPosition }}
+      />
+    );
   }
   return (
     <video
@@ -58,6 +79,7 @@ const PanelVideo = ({ video, poster }: { video?: string | VideoSources; poster: 
  */
 export const Showcase = ({ items, onContact }: ShowcaseProps) => {
   const [hovered, setHovered] = useState<number | null>(null);
+  const [playing, setPlaying] = useState<ShowcaseItem | null>(null);
 
   const grow = (i: number) => {
     if (hovered === null) return i === 0 ? 1.6 : 1;
@@ -73,7 +95,14 @@ export const Showcase = ({ items, onContact }: ShowcaseProps) => {
         {items.map((p, i) => (
           <a
             key={p.slug}
-            href={`/projects/${p.slug}`}
+            href={p.hasPage ? `/projects/${p.slug}` : '#'}
+            role={p.hasPage ? undefined : 'button'}
+            aria-label={p.hasPage ? undefined : `Play ${p.title}`}
+            onClick={(e) => {
+              if (p.hasPage) return;
+              e.preventDefault();
+              setPlaying(p);
+            }}
             className="group relative block min-w-0 overflow-hidden bg-kl-black no-underline max-md:h-[60svh] max-md:flex-none!"
             style={{
               flexGrow: grow(i),
@@ -91,7 +120,7 @@ export const Showcase = ({ items, onContact }: ShowcaseProps) => {
                   hovered === i ? 'brightness(1) saturate(1)' : 'brightness(0.8) saturate(0.8)',
               }}
             >
-              <PanelVideo video={p.video} poster={p.poster} />
+              <PanelVideo video={p.video} poster={p.poster} posterPosition={p.posterPosition} />
             </div>
             <div
               aria-hidden
@@ -129,6 +158,13 @@ export const Showcase = ({ items, onContact }: ShowcaseProps) => {
           or get in touch <IconArrowRight size={14} />
         </KLButton>
       </div>
+
+      <VideoModal
+        video={playing ? (playing.modalVideo ?? playing.video ?? null) : null}
+        client={playing?.title ?? null}
+        title={playing?.summary ?? null}
+        onClose={() => setPlaying(null)}
+      />
     </section>
   );
 };

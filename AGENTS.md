@@ -121,6 +121,7 @@ images: # one image = a still, several = a slider
   - { src: /projects/<slug>/still-1.jpg, alt: Describe the image }
 featured: 1 # optional: 1, 2 or 3 puts it on the home page, in that order
 video: https://karmalab-cdn.s3.us-east-1.amazonaws.com/clip.mp4 # optional: home showcase loop
+posterPosition: 'left center' # optional: focal point of the first image on the home showcase
 ---
 
 Text with **bold**, _italic_, [links](https://...), lists.
@@ -129,6 +130,8 @@ Text with **bold**, _italic_, [links](https://...), lists.
 
 Paragraphs...
 ```
+
+For a home showcase entry **without a page** (like the "This is Karma" showreel), set `page: false` and give it a `modalVideo`: clicking it plays that video in a modal, and no `/projects/<slug>` page is built. See `src/content/projects/this-is-karma.md`.
 
 Images go in `public/projects/<slug>/`. To link a grid video to its page, add `page: '<slug>'` to its entry in `src/data/projects.ts`.
 

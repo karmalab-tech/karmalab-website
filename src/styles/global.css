@@ -287,7 +287,8 @@ section[id] {
   color: var(--kl-fog);
   max-width: 62ch;
 }
-.kl-prose > * + * {
+.kl-prose > * + *,
+.kl-prose astro-slot > * + * {
   margin-top: 1.1em;
 }
 .kl-prose h2,
@@ -308,7 +309,8 @@ section[id] {
 .kl-prose h3 + * {
   margin-top: 0.7em;
 }
-.kl-prose > :first-child {
+.kl-prose > :first-child,
+.kl-prose astro-slot > :first-child {
   margin-top: 0;
 }
 .kl-prose strong {

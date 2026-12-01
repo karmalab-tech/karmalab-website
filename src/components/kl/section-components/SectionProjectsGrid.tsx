@@ -65,7 +65,7 @@ interface VideoModalProps {
   onClose: () => void;
 }
 
-const VideoModal = ({ video, client, title, onClose }: VideoModalProps) => {
+export const VideoModal = ({ video, client, title, onClose }: VideoModalProps) => {
   const quality = useVideoQuality();
   const src = video ? resolveVideoSrc(video, quality) : null;
   const [mounted, setMounted] = useState(false);

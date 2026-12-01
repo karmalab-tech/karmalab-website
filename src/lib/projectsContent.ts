@@ -17,5 +17,8 @@ export async function getShowcase(): Promise<ShowcaseItem[]> {
       summary: p.data.summary,
       poster: p.data.images[0].src,
       video: p.data.video,
+      hasPage: p.data.page,
+      posterPosition: p.data.posterPosition,
+      modalVideo: p.data.modalVideo,
     }));
 }

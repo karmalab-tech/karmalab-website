@@ -2,7 +2,6 @@
 title: Une vie en France
 date: '2026'
 summary: Short-form biopic series produced by Cinétévé for France Télévisions.
-featured: 1
 video: https://karmalab-cdn.s3.us-east-1.amazonaws.com/Kenzo_1.mp4
 # TODO(link): replace with the real page (france.tv, press, etc.)
 link:

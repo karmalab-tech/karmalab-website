@@ -2,7 +2,6 @@
 title: Strike Against the Archive
 date: '2025'
 summary: Exhibition at ADAGP.
-featured: 3
 video: https://karmalab-cdn.s3.us-east-1.amazonaws.com/strike.mp4
 # TODO(link): replace with the real page
 link:

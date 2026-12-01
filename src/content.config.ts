@@ -31,6 +31,15 @@ const projects = defineCollection({
     featured: z.number().int().min(1).max(3).optional(),
     /** Looping video for the home showcase (falls back to the first image) */
     video: video.optional(),
+    /**
+     * Set to false for a home showcase entry with no page of its own (e.g. the
+     * showreel). Clicking it then plays `modalVideo` (or `video`) in a modal.
+     */
+    page: z.boolean().default(true),
+    /** Focal point of the first image on the home showcase (CSS object-position), e.g. 'left center' */
+    posterPosition: z.string().optional(),
+    /** Longer cut played in the modal when `page` is false */
+    modalVideo: video.optional(),
   }),
 });
 

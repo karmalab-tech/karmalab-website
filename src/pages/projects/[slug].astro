@@ -13,7 +13,8 @@ import type { Category } from '../../data/projects';
 import type { ProjectEntry } from '../../lib/projectsContent';
 
 export async function getStaticPaths() {
-  const projects = await getCollection('projects');
+  // Entries with `page: false` (e.g. the showreel) only appear on the home page.
+  const projects = (await getCollection('projects')).filter((p) => p.data.page);
   const clash = projects.find((p) => categories.some((c) => c.slug === p.id));
   if (clash) {
     throw new Error(

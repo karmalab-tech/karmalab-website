@@ -69,7 +69,7 @@ export const Carousel = ({ images }: { images: CarouselImage[] }) => {
               alt={img.alt}
               loading={i === 0 ? 'eager' : 'lazy'}
               decoding="async"
-              className="absolute inset-0 w-full h-full object-cover"
+              className="absolute inset-0 w-full h-full object-contain"
             />
           </figure>
         ))}
