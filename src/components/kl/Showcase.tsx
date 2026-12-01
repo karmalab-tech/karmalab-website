@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { VideoSources } from '../../data/projects';
 import { useVideoQuality, resolveVideoSrc } from '../../lib/videoQuality';
-import { ripple } from '../../lib/liquid';
 import { KLButton } from './KLButton';
 import { IconArrowRight } from './Icons';
 
@@ -36,7 +35,7 @@ const PanelVideo = ({ video, poster }: { video?: string | VideoSources; poster: 
   }, []);
 
   if (!video) {
-    return <img src={poster} alt="" className="absolute inset-0 h-full w-full object-cover" />;
+    return <img src={poster} alt="" className="absolute inset-0 w-full h-full object-cover" />;
   }
   return (
     <video
@@ -48,53 +47,49 @@ const PanelVideo = ({ video, poster }: { video?: string | VideoSources; poster: 
       playsInline
       autoPlay
       preload="metadata"
-      className="absolute inset-0 h-full w-full object-cover"
+      className="absolute inset-0 w-full h-full object-cover"
     />
   );
 };
 
 /**
- * Home hero: the 2 or 3 featured projects as liquid panels. Hovering a panel
- * makes it swell and the others give way; its title grows with it because
- * the type is sized in container units.
+ * Home hero: the 2 or 3 featured projects side by side. The hovered panel
+ * widens and the others make room; its title scales with the panel.
  */
 export const Showcase = ({ items, onContact }: ShowcaseProps) => {
   const [hovered, setHovered] = useState<number | null>(null);
-  const mediaRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   const grow = (i: number) => {
-    if (hovered === null) return i === 0 ? 1.65 : 1;
-    return hovered === i ? 2.3 : 1;
+    if (hovered === null) return i === 0 ? 1.6 : 1;
+    return hovered === i ? 2.2 : 1;
   };
 
   return (
-    <section id="work" aria-label="Selected projects" className="relative">
+    <section id="work" aria-label="Selected projects" className="relative bg-kl-black">
       <div
-        className="flex h-[calc(100dvh-108px)] min-h-[560px] gap-2.5 px-2.5 pt-2.5 max-md:h-auto max-md:min-h-0 max-md:flex-col max-md:pt-[84px]"
+        className="flex gap-0.75 h-[calc(100dvh-120px)] min-h-[520px] max-md:flex-col max-md:h-auto max-md:min-h-0 max-md:pt-24"
         onMouseLeave={() => setHovered(null)}
       >
         {items.map((p, i) => (
           <a
             key={p.slug}
             href={`/projects/${p.slug}`}
-            className="group relative block min-w-0 overflow-hidden rounded-[30px] bg-kl-smoke no-underline max-md:h-[62svh] max-md:flex-none! max-md:rounded-[24px]"
+            className="group relative block min-w-0 overflow-hidden bg-kl-black no-underline max-md:h-[60svh] max-md:flex-none!"
             style={{
               flexGrow: grow(i),
               flexBasis: 0,
               containerType: 'inline-size',
-              transition: 'flex-grow 950ms cubic-bezier(.34,1.25,.64,1)',
+              transition: 'flex-grow 800ms cubic-bezier(.22,1,.36,1)',
             }}
-            onMouseEnter={() => {
-              setHovered(i);
-              ripple(mediaRefs.current[i]);
-            }}
+            onMouseEnter={() => setHovered(i)}
             onFocus={() => setHovered(i)}
           >
             <div
-              ref={(el) => {
-                mediaRefs.current[i] = el;
+              className="absolute inset-0 transition-[filter] duration-300"
+              style={{
+                filter:
+                  hovered === i ? 'brightness(1) saturate(1)' : 'brightness(0.8) saturate(0.8)',
               }}
-              className="absolute inset-0 transition-transform duration-[1200ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.04]"
             >
               <PanelVideo video={p.video} poster={p.poster} />
             </div>
@@ -103,31 +98,20 @@ export const Showcase = ({ items, onContact }: ShowcaseProps) => {
               className="absolute inset-0"
               style={{
                 background:
-                  'linear-gradient(180deg, rgba(5,5,6,.35) 0%, rgba(5,5,6,0) 22%, rgba(5,5,6,0) 48%, rgba(5,5,6,.88) 100%)',
+                  'linear-gradient(180deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 50%, rgba(0,0,0,.85) 100%)',
               }}
             />
-            {/* inner rim, like light caught on the edge of a droplet */}
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-0 rounded-[inherit] transition-shadow duration-700"
-              style={{
-                boxShadow:
-                  hovered === i
-                    ? 'inset 0 0 0 1.5px rgba(251,72,196,.75), inset 0 -40px 80px -40px rgba(251,72,196,.45)'
-                    : 'inset 0 0 0 1px rgba(255,255,255,.09)',
-              }}
-            />
-            <div className="absolute inset-x-0 bottom-0 p-[clamp(20px,2.4vw,36px)]">
+            <div className="absolute inset-x-0 bottom-0 p-[clamp(20px,2.6vw,40px)]">
               <h2
-                className="kl-display kl-chrome-text kl-on-media m-0 [text-wrap:balance]"
-                style={{ fontSize: 'clamp(34px, 10.5cqi, 116px)' }}
+                className="m-0 font-sans font-light text-kl-bone leading-[1.02] [text-wrap:balance]"
+                style={{ fontSize: 'clamp(30px, 9cqi, 88px)', letterSpacing: '-0.03em' }}
               >
                 {p.title}
               </h2>
-              <div className="mt-3 flex items-baseline gap-4 text-[clamp(14px,1.1vw,17px)] text-kl-fog">
-                {p.date && <span className="shrink-0 font-semibold text-kl-bone">{p.date}</span>}
+              <div className="mt-3 flex items-baseline gap-4 font-sans font-light text-kl-fog text-[clamp(15px,1.15vw,18px)]">
+                {p.date && <span className="shrink-0 text-kl-bone">{p.date}</span>}
                 {p.summary && (
-                  <span className="min-w-0 truncate opacity-0 transition-opacity duration-500 group-hover:opacity-100 max-md:whitespace-normal max-md:opacity-100">
+                  <span className="min-w-0 truncate opacity-0 transition-opacity duration-300 group-hover:opacity-100 max-md:whitespace-normal max-md:opacity-100">
                     {p.summary}
                   </span>
                 )}
@@ -137,12 +121,12 @@ export const Showcase = ({ items, onContact }: ShowcaseProps) => {
         ))}
       </div>
 
-      <div className="flex h-[108px] items-center gap-6 px-[clamp(20px,3vw,40px)] max-md:h-auto max-md:flex-col max-md:items-start max-md:gap-3 max-md:py-8">
+      <div className="flex items-center gap-5 h-[120px] px-[clamp(24px,6vw,96px)] max-md:h-auto max-md:flex-col max-md:items-start max-md:gap-2.5 max-md:py-10 max-md:px-6">
         <KLButton size="lg" href="/projects">
           All projects <IconArrowRight size={16} />
         </KLButton>
         <KLButton variant="text" size="lg" onClick={onContact}>
-          or get in touch
+          or get in touch <IconArrowRight size={14} />
         </KLButton>
       </div>
     </section>

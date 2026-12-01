@@ -1,4 +1,4 @@
-import { KLHeading } from '../KLHeading';
+import { Fragment } from 'react';
 import { sectionWrapClass } from './shared';
 
 const clientTypes = [
@@ -41,55 +41,55 @@ const clients = [
 ];
 
 export const SectionForWho = () => (
-  <section id="clients" className={sectionWrapClass}>
-    <KLHeading className="mb-10 md:mb-16">For whom</KLHeading>
-
-    <div className="grid grid-cols-2 gap-3 max-md:grid-cols-1">
+  <section id="clients" className={`${sectionWrapClass} max-md:px-0`}>
+    <div className="grid grid-cols-2 gap-x-16 gap-y-12 max-md:grid-cols-1 max-md:gap-y-10 max-md:px-3">
       {clientTypes.map((ct) => (
-        <div
-          key={ct.label}
-          className="flex items-center gap-6 rounded-[32px] p-6 pr-8 max-sm:items-start max-sm:gap-4 max-sm:p-5"
-          style={{
-            background:
-              'radial-gradient(140% 120% at 0% 50%, rgba(255,255,255,.06), rgba(255,255,255,.012) 55%)',
-            boxShadow: 'inset 0 1px 0 rgba(255,255,255,.07)',
-          }}
-        >
-          <img
-            src={ct.image}
-            alt=""
-            className="block h-[104px] w-[104px] shrink-0 object-cover mix-blend-lighten max-sm:h-[76px] max-sm:w-[76px]"
-            style={{
-              WebkitMaskImage: 'radial-gradient(closest-side, #000 72%, transparent)',
-              maskImage: 'radial-gradient(closest-side, #000 72%, transparent)',
-            }}
-          />
-          <div>
-            <KLHeading as="h3" size="card">
-              {ct.label}
-            </KLHeading>
-            <p className="mt-2.5 mb-0 max-w-[440px] text-[17px] leading-[1.5] text-kl-fog">
-              {ct.desc}
-            </p>
+        <div key={ct.label}>
+          <div className="flex gap-6 items-start max-md:hidden">
+            <div className="shrink-0 w-[100px] h-[100px] overflow-hidden">
+              {ct.image && (
+                <img src={ct.image} alt={ct.label} className="w-full h-full object-cover block" />
+              )}
+            </div>
+            <div>
+              <div className="font-sans font-normal text-[26px] tracking-[-0.02em] text-kl-bone leading-[1.15]">
+                {ct.label}
+              </div>
+              <p className="mt-3.5 mb-0 text-kl-fog text-lg leading-[1.55] max-w-[480px]">
+                {ct.desc}
+              </p>
+            </div>
+          </div>
+          <div className="md:hidden">
+            <div className="flex items-center gap-4">
+              <div className="shrink-0 w-[100px] h-[100px] overflow-hidden">
+                {ct.image && (
+                  <img src={ct.image} alt={ct.label} className="w-full h-full object-cover block" />
+                )}
+              </div>
+              <div className="font-sans font-normal text-[26px] tracking-[-0.02em] text-kl-bone leading-[1.15]">
+                {ct.label}
+              </div>
+            </div>
+            <p className="mt-3 mb-0 text-kl-fog text-base leading-[1.55] px-5">{ct.desc}</p>
           </div>
         </div>
       ))}
     </div>
 
-    <div className="mt-24">
-      <KLHeading as="h3" size="card" className="mb-7">
-        Our clients
-      </KLHeading>
-      <ul className="m-0 flex list-none flex-wrap gap-x-[clamp(20px,2.6vw,40px)] gap-y-2 p-0">
-        {clients.map((c) => (
-          <li
-            key={c}
-            className="text-[clamp(24px,2.6vw,38px)] leading-[1.25] font-[600] tracking-[-0.02em] text-kl-steel transition-colors duration-300 [font-stretch:80%] hover:text-kl-bone"
-          >
-            {c}
-          </li>
+    <div className="mt-24 max-md:px-8">
+      <div className="flex flex-wrap gap-x-6 md:gap-x-5 gap-y-1.5">
+        {clients.map((c, i) => (
+          <Fragment key={c}>
+            <span className="font-sans font-light text-xl text-kl-ash leading-[1.6]">{c}</span>
+            {i < clients.length - 1 && (
+              <span className="text-kl-steel text-xl leading-[1.6] select-none max-md:hidden">
+                ·
+              </span>
+            )}
+          </Fragment>
         ))}
-      </ul>
+      </div>
     </div>
   </section>
 );

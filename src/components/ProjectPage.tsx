@@ -1,86 +1,101 @@
+import { useState, useEffect } from 'react';
 import type { ReactNode } from 'react';
+import { FloatingChrome, DrawerMenu, ContactModal } from './kl/Chrome';
 import { SectionCTA } from './kl/section-components';
-import { KLHeading } from './kl/KLHeading';
 import { KLButton } from './kl/KLButton';
 import { Carousel, type CarouselImage } from './kl/Carousel';
-import { MercuryCanvas } from './kl/MercuryCanvas';
 import { IconArrowLeft, IconArrowUpRight } from './kl/Icons';
-import { useSiteChrome } from './kl/useSiteChrome';
 
 interface ProjectPageProps {
-  slug: string;
   title: string;
   date?: string;
   link?: { href: string; label: string };
   images: CarouselImage[];
-  /** The rendered Markdown body */
+  /** The project text, rendered from the Markdown file */
   children?: ReactNode;
 }
 
-/** Stable per-project seed, so each page gets its own pool of mercury. */
-function seedFor(slug: string): [number, number] {
-  let h = 7;
-  for (let i = 0; i < slug.length; i++) h = (h * 33 + slug.charCodeAt(i)) % 100000;
-  return [(h % 97) / 9.7, ((h / 97) % 89) / 8.9];
-}
+export default function ProjectPage({ title, date, link, images, children }: ProjectPageProps) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [contactOpen, setContactOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-export default function ProjectPage({
-  slug,
-  title,
-  date,
-  link,
-  images,
-  children,
-}: ProjectPageProps) {
-  const { chrome, openContact } = useSiteChrome();
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 80);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMenuOpen(false);
+        setContactOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  const openContact = () => {
+    if (typeof window !== 'undefined' && typeof (window as any).gtag === 'function') {
+      (window as any).gtag('event', 'click_contact');
+    }
+    setContactOpen(true);
+  };
+
   const external = link && /^https?:\/\//.test(link.href);
 
   return (
     <>
-      {chrome}
+      <FloatingChrome
+        onOpenMenu={() => setMenuOpen(true)}
+        onOpenContact={openContact}
+        scrolled={scrolled}
+      />
+
       <main className="relative z-2">
-        <header className="relative overflow-hidden px-[clamp(20px,4vw,56px)] pt-32 pb-10 md:pt-40 md:pb-14">
-          <MercuryCanvas
-            scale={3.2}
-            threshold={0.56}
-            seed={seedFor(slug)}
-            className="pointer-events-none absolute top-0 right-0 h-full w-[60%] opacity-50 max-md:w-full max-md:opacity-30"
-            style={{
-              WebkitMaskImage: 'radial-gradient(80% 90% at 85% 20%, #000 30%, transparent)',
-              maskImage: 'radial-gradient(80% 90% at 85% 20%, #000 30%, transparent)',
-            }}
-          />
-          <div className="relative">
-            <KLButton variant="text" size="md" href="/projects">
-              <IconArrowLeft size={14} /> All projects
-            </KLButton>
-            <KLHeading as="h1" size="title" className="mt-8 max-w-[16ch] [text-wrap:balance]">
-              {title}
-            </KLHeading>
-            {(date || link) && (
-              <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
-                {date && (
-                  <span className="text-[clamp(22px,2vw,30px)] font-[650] tracking-[-0.01em] text-kl-bone [font-stretch:80%]">
-                    {date}
-                  </span>
-                )}
-                {link && (
-                  <KLButton size="lg" href={link.href} target={external ? '_blank' : undefined}>
-                    {link.label} <IconArrowUpRight size={17} />
-                  </KLButton>
-                )}
-              </div>
-            )}
-          </div>
+        <header className="px-6 pt-28 pb-10 md:px-12 md:pt-36 md:pb-14">
+          <a
+            href="/projects"
+            className="inline-flex items-center gap-2 font-sans font-light tracking-tight text-kl-fog no-underline mb-10 transition-colors duration-180 hover:text-kl-pink"
+            style={{ fontSize: 20 }}
+          >
+            <IconArrowLeft size={16} stroke={2} /> All projects
+          </a>
+
+          <h1
+            className="font-sans font-light leading-[1.02] tracking-[-0.03em] text-kl-bone m-0"
+            style={{ fontSize: 'clamp(40px, 7vw, 96px)' }}
+          >
+            {title}
+          </h1>
+
+          {(date || link) && (
+            <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+              {date && (
+                <span
+                  className="font-sans font-light text-kl-fog"
+                  style={{ fontSize: 'clamp(18px, 2vw, 24px)' }}
+                >
+                  {date}
+                </span>
+              )}
+              {link && (
+                <KLButton size="lg" href={link.href} target={external ? '_blank' : undefined}>
+                  {link.label} <IconArrowUpRight size={16} />
+                </KLButton>
+              )}
+            </div>
+          )}
         </header>
 
-        <div className="px-[clamp(10px,2vw,28px)]">
-          <Carousel images={images} />
-        </div>
+        <Carousel images={images} />
 
         {children && (
-          <article className="grid grid-cols-12 gap-6 px-[clamp(20px,4vw,56px)] pt-20 pb-28 md:pt-28">
-            <div className="kl-prose col-span-7 col-start-5 max-lg:col-span-9 max-lg:col-start-3 max-md:col-span-12 max-md:col-start-1">
+          <article className="px-6 pt-20 pb-24 md:px-12 md:pt-28 grid grid-cols-12 gap-6">
+            <div className="kl-prose col-span-7 col-start-5 max-lg:col-span-10 max-lg:col-start-2 max-md:col-span-12 max-md:col-start-1">
               {children}
             </div>
           </article>
@@ -88,6 +103,9 @@ export default function ProjectPage({
       </main>
 
       <SectionCTA onContact={openContact} />
+
+      <DrawerMenu open={menuOpen} onClose={() => setMenuOpen(false)} onOpenContact={openContact} />
+      <ContactModal open={contactOpen} onClose={() => setContactOpen(false)} />
     </>
   );
 }

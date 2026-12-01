@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { KLIconButton } from './KLIconButton';
-import { IconCaretLeft, IconCaretRight } from './Icons';
+import { IconChevronLeft, IconChevronRight } from './Icons';
 
 export interface CarouselImage {
   src: string;
@@ -8,9 +8,9 @@ export interface CarouselImage {
 }
 
 /**
- * Native scroll-snap carousel (swipe, trackpad and keyboard work for free).
- * One image renders as a still; several get droplet arrows and a liquid
- * indicator where the active pill stretches.
+ * Scroll-snap slider (swipe, trackpad and arrow keys work natively).
+ * One image renders as a plain still; several get prev/next buttons and
+ * a thin position indicator.
  */
 export const Carousel = ({ images }: { images: CarouselImage[] }) => {
   const track = useRef<HTMLDivElement>(null);
@@ -41,7 +41,6 @@ export const Carousel = ({ images }: { images: CarouselImage[] }) => {
 
   return (
     <div
-      className="relative"
       role={many ? 'region' : undefined}
       aria-roledescription={many ? 'carousel' : undefined}
       aria-label={many ? 'Project images' : undefined}
@@ -54,7 +53,7 @@ export const Carousel = ({ images }: { images: CarouselImage[] }) => {
       <div
         ref={track}
         tabIndex={many ? 0 : undefined}
-        className="kl-snap flex snap-x snap-mandatory overflow-x-auto overflow-y-hidden rounded-[30px] bg-kl-smoke max-md:rounded-[22px]"
+        className="kl-snap flex snap-x snap-mandatory overflow-x-auto overflow-y-hidden bg-kl-black"
       >
         {images.map((img, i) => (
           <figure
@@ -70,38 +69,37 @@ export const Carousel = ({ images }: { images: CarouselImage[] }) => {
               alt={img.alt}
               loading={i === 0 ? 'eager' : 'lazy'}
               decoding="async"
-              className="absolute inset-0 h-full w-full object-cover"
+              className="absolute inset-0 w-full h-full object-cover"
             />
           </figure>
         ))}
       </div>
 
       {many && (
-        <div className="mt-5 flex items-center justify-between gap-6">
-          <div className="flex items-center gap-2" aria-hidden>
+        <div className="mt-5 flex items-center justify-between gap-6 px-6 md:px-12">
+          <div className="flex items-center gap-1.5" aria-hidden>
             {images.map((_, i) => (
               <button
                 key={i}
                 type="button"
                 tabIndex={-1}
                 onClick={() => go(i)}
-                className="h-2.5 cursor-pointer rounded-full border-0 p-0"
-                style={{
-                  width: i === active ? 44 : 10,
-                  background: i === active ? 'var(--kl-chrome-drop)' : 'rgba(255,255,255,.18)',
-                  boxShadow: i === active ? '0 0 14px rgba(251,72,196,.55)' : 'none',
-                  transition:
-                    'width 700ms cubic-bezier(.34,1.56,.64,1), background 400ms ease, box-shadow 400ms ease',
-                }}
+                className="h-0.5 w-8 cursor-pointer border-0 p-0 transition-colors duration-300"
+                style={{ background: i === active ? 'var(--kl-bone)' : 'var(--kl-steel)' }}
               />
             ))}
           </div>
           <div className="flex gap-3">
-            <KLIconButton onClick={() => go(active - 1)} size={48} title="Previous image">
-              <IconCaretLeft size={18} />
+            <KLIconButton
+              onClick={() => go(active - 1)}
+              accent="lime"
+              size={44}
+              title="Previous image"
+            >
+              <IconChevronLeft size={18} stroke={2} />
             </KLIconButton>
-            <KLIconButton onClick={() => go(active + 1)} size={48} title="Next image">
-              <IconCaretRight size={18} />
+            <KLIconButton onClick={() => go(active + 1)} accent="lime" size={44} title="Next image">
+              <IconChevronRight size={18} stroke={2} />
             </KLIconButton>
           </div>
         </div>
