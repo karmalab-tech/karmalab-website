@@ -1,12 +1,12 @@
 ---
 /*
  * /projects/<slug> serves two kinds of page:
- *  - category pages: the projects grid, filtered on that category
+ *  - category pages (live layout; the new filtered views are at /new_projects/<slug>)
  *  - project pages (one Markdown file each in src/content/projects/)
  */
 import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
-import ProjectsPage from '../../components/ProjectsPage';
+import CategoryPage from '../../components/CategoryPage';
 import ProjectPage from '../../components/ProjectPage';
 import { categories } from '../../data/projects';
 import type { Category } from '../../data/projects';
@@ -49,7 +49,7 @@ const hasBody =
 {
   props.kind === 'category' ? (
     <Layout title={`KarmaLab - ${props.category.label}`} description={props.category.copy}>
-      <ProjectsPage initialFilter={props.category.slug} client:load />
+      <CategoryPage category={props.category} client:load />
     </Layout>
   ) : (
     <Layout

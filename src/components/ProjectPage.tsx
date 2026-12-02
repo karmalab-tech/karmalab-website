@@ -1,7 +1,8 @@
 import { useState, useEffect, useLayoutEffect, useRef, useCallback } from 'react';
 import type { ReactNode } from 'react';
-import { FloatingChrome, DrawerMenu, ContactModal } from './kl/Chrome';
-import { HEADER_HEIGHT } from './kl/FloatingChrome';
+import { DrawerMenu, ContactModal } from './kl/Chrome';
+import { HeaderBar } from './kl/HeaderBar';
+import { HEADER_HEIGHT } from './kl/HeaderBar';
 import { SectionCTA } from './kl/section-components';
 import { KLButton } from './kl/KLButton';
 import { IconArrowLeft, IconArrowUpRight } from './kl/Icons';
@@ -137,7 +138,7 @@ export default function ProjectPage({ title, summary, link, images, children }: 
 
   return (
     <>
-      <FloatingChrome onOpenMenu={() => setMenuOpen(true)} onOpenContact={openContact} />
+      <HeaderBar onOpenMenu={() => setMenuOpen(true)} onOpenContact={openContact} />
 
       <main className="relative z-2" style={{ paddingTop: HEADER_HEIGHT }}>
         <div
@@ -152,7 +153,7 @@ export default function ProjectPage({ title, summary, link, images, children }: 
           <div ref={textRef} className="max-md:contents md:sticky" style={{ top: tops.text }}>
             <header className="order-1">
               <a
-                href="/projects"
+                href="/new_projects"
                 className="inline-flex items-center gap-2 font-sans font-light tracking-tight text-kl-fog no-underline mb-8 transition-colors duration-180 hover:text-kl-pink"
                 style={{ fontSize: 18 }}
               >

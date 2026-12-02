@@ -1,6 +1,6 @@
 import { KLIconButton } from './KLIconButton';
 import { KLButton } from './KLButton';
-import { HEADER_HEIGHT } from './FloatingChrome';
+import { HEADER_HEIGHT } from './HeaderBar';
 import { IconClose, IconArrowRight, IconArrowUpRight } from './Icons';
 
 interface DrawerMenuLink {

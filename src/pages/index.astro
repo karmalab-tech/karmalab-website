@@ -1,14 +1,11 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import HomePage from '../components/HomePage';
-import { getShowcase } from '../lib/projectsContent';
-
-const showcase = await getShowcase();
 ---
 
 <Layout
   title="KarmaLab - Tech what you deserve"
   description="KarmaLab is a hybrid production and tech studio. We design and execute custom pipelines across film, CGI, exhibitions, code, and AI."
 >
-  <HomePage showcase={showcase} client:load />
+  <HomePage client:load />
 </Layout>

@@ -212,7 +212,9 @@ export const LazyGridVideo = ({ video }: { video: NonNullable<Project['video']> 
   );
 };
 
-export const SectionProjectsGrid = ({ projects }: ProjectsGridProps) => {
+export const SectionProjectsGrid = ({ projects: all }: ProjectsGridProps) => {
+  // The live /projects grid: video projects only, without the entries kept for the new pages.
+  const projects = all.filter((p) => p.video && !p.preview);
   const [activeProject, setActiveProject] = useState<Project | null>(null);
 
   const activeVideo = activeProject?.modalVideo ?? activeProject?.video ?? null;
@@ -228,8 +230,8 @@ export const SectionProjectsGrid = ({ projects }: ProjectsGridProps) => {
           style={{ '--grid-cols': getGridCols(layout) } as React.CSSProperties}
         >
           {gridCells.map((cell, i) => {
-            // Projects with their own page link to it; the others open the video modal.
-            const page = cell?.page;
+            // Live behaviour: every cell opens its video in the modal.
+            const page: string | undefined = undefined;
             const clickable = Boolean(page || (cell?.modal && cell?.video));
             const Tag = page ? 'a' : 'div';
             return (

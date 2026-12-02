@@ -5,9 +5,11 @@ interface Props {
   title: string;
   description?: string;
   ogImage?: string;
+  /** Keep the page out of search results (temporary preview pages) */
+  noindex?: boolean;
 }
 
-const { title, description, ogImage } = Astro.props;
+const { title, description, ogImage, noindex } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://karmalab.tech');
 const ogImageURL = ogImage
   ? new URL(ogImage, canonicalURL).toString()
@@ -30,6 +32,7 @@ const ogImageURL = ogImage
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
     <link rel="canonical" href={canonicalURL} />
+    {noindex && <meta name="robots" content="noindex" />}
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />

@@ -28,8 +28,10 @@ export interface Project {
    * When set, clicking the cell opens /projects/<page> instead of the modal.
    */
   page?: string;
-  /** Listed first on the projects page (most recent work) */
+  /** Listed first on the new projects page (most recent work) */
   pinned?: boolean;
+  /** Only on the new pages (/new_projects) for now; the live /projects grid skips it */
+  preview?: boolean;
 }
 
 export interface Category {
@@ -78,6 +80,7 @@ export const categories: Category[] = [
       },
       {
         client: 'This is Karma',
+        preview: true,
         title: 'KarmaLab showreel',
         video: 'https://karmalab-cdn.s3.us-east-1.amazonaws.com/karmalab_video_start.mp4',
         modalVideo: {
@@ -101,6 +104,7 @@ export const categories: Category[] = [
         image: '/projects/mayer-relles/frame-portrait.jpg',
         page: 'mayer-relles',
         pinned: true,
+        preview: true,
       },
       {
         client: 'Default Settings',
@@ -108,6 +112,7 @@ export const categories: Category[] = [
         image: '/projects/default-settings/grid-person.jpg',
         page: 'default-settings',
         pinned: true,
+        preview: true,
       },
       {
         client: 'Strike Against the Archive',

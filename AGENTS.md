@@ -165,7 +165,7 @@ In `src/data/projects.ts`, `video` is optional: give `image` instead (a still in
 
 ### Header
 
-`FloatingChrome` is a fixed black bar (`HEADER_HEIGHT`, 72px) with the logo centred. Pages offset their content by `HEADER_HEIGHT`.
+`HeaderBar` is a fixed black bar (`HEADER_HEIGHT`, 72px) with the logo centred, used on the new pages and project pages, which offset their content by `HEADER_HEIGHT`. `FloatingChrome` is the live floating header.
 
 ### Edit home page copy
 
@@ -213,6 +213,8 @@ as shown above.
 ---
 
 ## Pages & routing
+
+**Preview pages (temporary).** The redesign lives on `/new_home` (`NewHomePage.tsx`) and `/new_projects` (`NewProjectsPage.tsx`, plus `/new_projects/<category>`), both `noindex`. `/` and `/projects` keep the live layout (`HomePage.tsx` with the showreel hero, `ProjectsPage.tsx` / `CategoryPage.tsx`, floating `FloatingChrome` header). New pages and project pages use the black `HeaderBar`. Entries marked `preview: true` in `src/data/projects.ts` only appear on the new pages. To go live: point `src/pages/index.astro` and `src/pages/projects/` at the new components, change the `/new_projects` links back to `/projects`, then delete the old components and the `new_*` pages.
 
 | URL                         | Page          | Data source                        |
 | --------------------------- | ------------- | ---------------------------------- |
