@@ -2,6 +2,7 @@ import { useState, useEffect, useLayoutEffect, useRef, useCallback } from 'react
 import type { ReactNode } from 'react';
 import { DrawerMenu, ContactModal } from './kl/Chrome';
 import { HeaderBar } from './kl/HeaderBar';
+import { Lightbox } from './kl/Lightbox';
 import { HEADER_HEIGHT } from './kl/HeaderBar';
 import { SectionCTA } from './kl/section-components';
 import { KLButton } from './kl/KLButton';
@@ -29,8 +30,8 @@ const MAX_TEXT = 0.6;
 const STEP = 0.02;
 
 /** Rows of 1, 2, 1, 2… images. A pair with a single image left becomes a full row. */
-function toRows(images: ProjectImage[]): ProjectImage[][] {
-  const rows: ProjectImage[][] = [];
+function toRows<T>(images: T[]): T[][] {
+  const rows: T[][] = [];
   let i = 0;
   let size = 1;
   while (i < images.length) {
@@ -54,6 +55,7 @@ function stickyTop(el: HTMLElement | null) {
 export default function ProjectPage({ title, summary, link, images, children }: ProjectPageProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
+  const [viewing, setViewing] = useState<number | null>(null);
   const [split, setSplit] = useState((MIN_TEXT + MAX_TEXT) / 2);
   const gridRef = useRef<HTMLDivElement>(null);
   const [tops, setTops] = useState({ text: HEADER_HEIGHT, images: HEADER_HEIGHT });
@@ -196,28 +198,42 @@ export default function ProjectPage({ title, summary, link, images, children }: 
             className="order-2 mt-10 flex flex-col md:sticky md:mt-0"
             style={{ top: tops.images, gap: GAP }}
           >
-            {toRows(images).map((row, r) => (
+            {toRows(images.map((img, n) => ({ ...img, n }))).map((row, r) => (
               <div
                 key={r}
                 className="grid"
                 style={{ gridTemplateColumns: `repeat(${row.length}, 1fr)`, gap: GAP }}
               >
                 {row.map((img, i) => (
-                  <img
+                  <button
                     key={img.src}
-                    src={img.src}
-                    alt={img.alt}
-                    loading={r === 0 && i === 0 ? 'eager' : 'lazy'}
-                    decoding="async"
-                    className="block w-full object-cover bg-kl-ink"
-                    style={{ aspectRatio: '16 / 9' }}
-                  />
+                    type="button"
+                    onClick={() => setViewing(img.n)}
+                    aria-label={`Open image ${img.n + 1} of ${images.length}${img.alt ? `: ${img.alt}` : ''}`}
+                    className="group block w-full cursor-zoom-in overflow-hidden border-0 bg-kl-ink p-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-kl-lime"
+                  >
+                    <img
+                      src={img.src}
+                      alt={img.alt}
+                      loading={r === 0 && i === 0 ? 'eager' : 'lazy'}
+                      decoding="async"
+                      className="block w-full object-cover transition-[transform,filter] duration-500 ease-out group-hover:scale-[1.02] group-hover:brightness-110"
+                      style={{ aspectRatio: '16 / 9' }}
+                    />
+                  </button>
                 ))}
               </div>
             ))}
           </div>
         </div>
       </main>
+
+      <Lightbox
+        images={images}
+        index={viewing}
+        onChange={setViewing}
+        onClose={() => setViewing(null)}
+      />
 
       <SectionCTA onContact={openContact} />
 
