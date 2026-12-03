@@ -27,3 +27,5 @@ Mayer Relles was born on June 2, 1908, in Skala, a small town in Galicia, then p
 With the rise of Fascism and the outbreak of World War II, his life became increasingly dangerous. In 1940 he was interned in the Campagna and Ferramonti camps in Italy, then forced into hiding after the German occupation in 1943.
 
 In later years, Mayer shared his experiences through oral history interviews, preserving his memories of prewar Europe, the Holocaust, and the people who helped him survive. Those tapes are the source of this interactive film, where visitors choose the questions and Mayer answers in his own words.
+
+The project was a collaboration with Ben Relles and Margaret Burris from [Make Believe](https://www.makebelieve.co).
