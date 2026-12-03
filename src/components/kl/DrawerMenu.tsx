@@ -7,6 +7,8 @@ interface DrawerMenuLink {
   href: string;
   id?: string;
   label: string;
+  /** Opens the contact dialog instead of navigating */
+  contact?: boolean;
 }
 
 interface DrawerMenuProps {
@@ -20,7 +22,7 @@ const DRAWER_LINKS: DrawerMenuLink[] = [
   { href: '/', id: 'who-we-are', label: 'Who we are' },
   { href: '/projects', label: 'Projects' },
   { href: '/', id: 'clients', label: 'Clients' },
-  { href: '/', id: 'cta', label: 'Contact' },
+  { href: 'mailto:start@karmalab.tech', label: 'Contact', contact: true },
 ];
 
 function handleNavClick(e: React.MouseEvent, link: DrawerMenuLink, onClose: () => void) {
@@ -90,7 +92,15 @@ export const DrawerMenu = ({ open, onClose, onOpenContact }: DrawerMenuProps) =>
             <a
               key={l.id ?? l.href}
               href={l.href + (l.id ? `#${l.id}` : '')}
-              onClick={(e) => handleNavClick(e, l, onClose)}
+              onClick={(e) => {
+                if (l.contact) {
+                  e.preventDefault();
+                  onClose();
+                  onOpenContact();
+                  return;
+                }
+                handleNavClick(e, l, onClose);
+              }}
               className="grid items-baseline gap-3.5 py-4 border-b border-white/8 text-kl-bone no-underline"
               style={{
                 gridTemplateColumns: '1fr 20px',
