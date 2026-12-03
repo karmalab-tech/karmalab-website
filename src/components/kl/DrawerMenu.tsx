@@ -1,11 +1,11 @@
 import { KLIconButton } from './KLIconButton';
 import { KLButton } from './KLButton';
+import { HEADER_HEIGHT } from './HeaderBar';
 import { IconClose, IconArrowRight, IconArrowUpRight } from './Icons';
 
 interface DrawerMenuLink {
   href: string;
   id?: string;
-  n: string;
   label: string;
 }
 
@@ -16,11 +16,11 @@ interface DrawerMenuProps {
 }
 
 const DRAWER_LINKS: DrawerMenuLink[] = [
-  { href: '/', id: 'what-we-do', n: '01', label: 'What we do' },
-  { href: '/', id: 'who-we-are', n: '02', label: 'Who we are' },
-  { href: '/projects', n: '03', label: 'Projects' },
-  { href: '/', id: 'clients', n: '04', label: 'Clients' },
-  { href: '/', id: 'cta', n: '05', label: 'Contact' },
+  { href: '/', id: 'what-we-do', label: 'What we do' },
+  { href: '/', id: 'who-we-are', label: 'Who we are' },
+  { href: '/projects', label: 'Projects' },
+  { href: '/', id: 'clients', label: 'Clients' },
+  { href: '/', id: 'cta', label: 'Contact' },
 ];
 
 function handleNavClick(e: React.MouseEvent, link: DrawerMenuLink, onClose: () => void) {
@@ -35,7 +35,7 @@ function handleNavClick(e: React.MouseEvent, link: DrawerMenuLink, onClose: () =
       const el = document.getElementById(link.id);
       if (el) {
         window.scrollTo({
-          top: el.getBoundingClientRect().top + window.scrollY - 48,
+          top: el.getBoundingClientRect().top + window.scrollY - HEADER_HEIGHT,
           behavior: 'smooth',
         });
         return;
@@ -69,7 +69,6 @@ export const DrawerMenu = ({ open, onClose, onOpenContact }: DrawerMenuProps) =>
         width: 'min(520px, 92vw)',
         transform: open ? 'translateX(0)' : 'translateX(-104%)',
         transition: 'transform 420ms cubic-bezier(.22,1,.36,1)',
-        boxShadow: '30px 0 80px rgba(0,0,0,.6)',
       }}
     >
       <div className="flex justify-between items-center shrink-0">
@@ -94,7 +93,7 @@ export const DrawerMenu = ({ open, onClose, onOpenContact }: DrawerMenuProps) =>
               onClick={(e) => handleNavClick(e, l, onClose)}
               className="grid items-baseline gap-3.5 py-4 border-b border-white/8 text-kl-bone no-underline"
               style={{
-                gridTemplateColumns: '44px 1fr 20px',
+                gridTemplateColumns: '1fr 20px',
                 transition: 'color 180ms ease',
               }}
               onMouseEnter={(e) => {
@@ -104,7 +103,6 @@ export const DrawerMenu = ({ open, onClose, onOpenContact }: DrawerMenuProps) =>
                 (e.currentTarget as HTMLElement).style.color = 'var(--kl-bone)';
               }}
             >
-              <span className="font-mono text-[11px] tracking-[0.12em] text-kl-ash">{l.n}</span>
               <span className="font-sans font-light text-[30px] tracking-[-0.03em]">{l.label}</span>
               <IconArrowRight
                 size={14}

@@ -90,12 +90,6 @@ export default function CategoryPage({ category }: CategoryPageProps) {
             className="font-sans font-normal leading-[1.02] tracking-[-0.02em] text-kl-bone m-0"
             style={{ fontSize: 'clamp(32px, 5vw, 48px)' }}
           >
-            <span
-              className="font-mono tracking-widest text-kl-pink mr-2"
-              style={{ fontSize: '0.4em' }}
-            >
-              {category.n}
-            </span>
             {category.label}
           </h1>
 
@@ -106,17 +100,12 @@ export default function CategoryPage({ category }: CategoryPageProps) {
             {category.copy}
           </p>
 
-          <div className="mt-8 flex flex-wrap gap-x-4 gap-y-4">
-            {category.tags.map((t) => (
-              <span
-                key={t}
-                className="font-mono tracking-[0.06em] text-kl-lime-hot px-4 py-2 border border-kl-lime rounded-pill bg-[rgba(20,20,23,0.5)]"
-                style={{ fontSize: 'clamp(14px, 1.2vw, 16px)' }}
-              >
-                {t}
-              </span>
-            ))}
-          </div>
+          <p
+            className="mt-8 font-sans font-light text-kl-bone"
+            style={{ fontSize: 'clamp(16px, 1.4vw, 19px)' }}
+          >
+            {category.tags.join(', ')}
+          </p>
         </section>
 
         {/* Right half: video grid */}

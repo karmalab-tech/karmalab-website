@@ -59,15 +59,17 @@ function getGridCols(layout: GridLayout): string {
 }
 
 interface VideoModalProps {
-  video: Project['video'] | null;
+  video: Project['video'] | Project['modalVideo'] | null;
   client: string | null;
   title: string | null;
   onClose: () => void;
 }
 
-const VideoModal = ({ video, client, title, onClose }: VideoModalProps) => {
+export const VideoModal = ({ video, client, title, onClose }: VideoModalProps) => {
   const quality = useVideoQuality();
   const src = video ? resolveVideoSrc(video, quality) : null;
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
 
   useEffect(() => {
     if (!src) return;
@@ -78,7 +80,9 @@ const VideoModal = ({ video, client, title, onClose }: VideoModalProps) => {
     return () => window.removeEventListener('keydown', onKey);
   }, [src, onClose]);
 
-  if (typeof document === 'undefined') return null;
+  // Portals only exist in the browser: render nothing until mounted so the
+  // server HTML and the first client render match.
+  if (!mounted) return null;
   return createPortal(
     <>
       {/* Backdrop */}
@@ -122,8 +126,8 @@ const VideoModal = ({ video, client, title, onClose }: VideoModalProps) => {
 
         {/* Video — aspect-ratio container ensures correct size even before/after load */}
         <div
-          className="relative w-full rounded-2xl overflow-hidden bg-kl-black"
-          style={{ aspectRatio: '16 / 9', boxShadow: '0 40px 120px rgba(0,0,0,.8)' }}
+          className="relative w-full overflow-hidden bg-kl-black"
+          style={{ aspectRatio: '16 / 9' }}
         >
           <video
             key={src ?? ''}
@@ -158,7 +162,7 @@ const VideoModal = ({ video, client, title, onClose }: VideoModalProps) => {
  * plays/pauses as it enters/leaves view — so a page with a dozen clips never
  * downloads more than what's actually on (or about to be on) screen.
  */
-const LazyGridVideo = ({ video }: { video: Project['video'] }) => {
+export const LazyGridVideo = ({ video }: { video: NonNullable<Project['video']> }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [hasEntered, setHasEntered] = useState(false);
@@ -208,10 +212,12 @@ const LazyGridVideo = ({ video }: { video: Project['video'] }) => {
   );
 };
 
-export const SectionProjectsGrid = ({ projects }: ProjectsGridProps) => {
+export const SectionProjectsGrid = ({ projects: all }: ProjectsGridProps) => {
+  // The live /projects grid: video projects only, without the entries kept for the new pages.
+  const projects = all.filter((p) => p.video && !p.preview);
   const [activeProject, setActiveProject] = useState<Project | null>(null);
 
-  const activeVideo = activeProject?.video ?? null;
+  const activeVideo = activeProject?.modalVideo ?? activeProject?.video ?? null;
 
   const layout = getLayout(projects.length);
   const gridCells = buildCells(projects, layout);
@@ -224,24 +230,28 @@ export const SectionProjectsGrid = ({ projects }: ProjectsGridProps) => {
           style={{ '--grid-cols': getGridCols(layout) } as React.CSSProperties}
         >
           {gridCells.map((cell, i) => {
-            const clickable = Boolean(cell?.modal && cell?.video);
+            // Live behaviour: every cell opens its video in the modal.
+            const page: string | undefined = undefined;
+            const clickable = Boolean(page || (cell?.modal && cell?.video));
+            const Tag = page ? 'a' : 'div';
             return (
-              <div
+              <Tag
                 key={i}
+                href={page ? `/projects/${page}` : undefined}
                 onClick={() => {
-                  if (clickable) setActiveProject(cell!);
+                  if (clickable && !page) setActiveProject(cell!);
                 }}
-                aria-label={clickable ? `Play ${cell!.title}` : undefined}
-                role={clickable ? 'button' : undefined}
+                aria-label={clickable ? `${page ? 'Open' : 'Play'} ${cell!.client}` : undefined}
+                role={clickable && !page ? 'button' : undefined}
                 tabIndex={clickable ? 0 : undefined}
                 onKeyDown={
-                  clickable
+                  clickable && !page
                     ? (e) => {
                         if (e.key === 'Enter' || e.key === ' ') setActiveProject(cell!);
                       }
                     : undefined
                 }
-                className={`relative overflow-hidden outline-none${cell === null ? ' hidden md:block' : ''}`}
+                className={`relative block overflow-hidden outline-none${cell === null ? ' hidden md:block' : ''}`}
                 style={{
                   aspectRatio: '16 / 9',
                   background: '#000',
@@ -264,8 +274,17 @@ export const SectionProjectsGrid = ({ projects }: ProjectsGridProps) => {
                   (e.currentTarget as HTMLElement).style.outline = 'none';
                 }}
               >
-                {cell?.video && <LazyGridVideo video={cell.video} />}
-              </div>
+                {cell?.video ? (
+                  <LazyGridVideo video={cell.video} />
+                ) : cell?.image ? (
+                  <img
+                    src={cell.image}
+                    alt=""
+                    loading="lazy"
+                    className="absolute inset-0 w-full h-full object-cover"
+                  />
+                ) : null}
+              </Tag>
             );
           })}
         </div>

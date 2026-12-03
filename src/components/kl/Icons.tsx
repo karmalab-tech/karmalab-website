@@ -116,3 +116,14 @@ export const IconRestart = mkIcon(
     <path d="M3.51 15a9 9 0 1 0 .49-4.95" />
   </>,
 );
+
+export const IconArrowLeft = mkIcon(
+  <>
+    <line x1="19" y1="12" x2="5" y2="12" />
+    <polyline points="11 18 5 12 11 6" />
+  </>,
+);
+
+export const IconChevronLeft = mkIcon(<polyline points="15 18 9 12 15 6" />);
+
+export const IconChevronRight = mkIcon(<polyline points="9 18 15 12 9 6" />);

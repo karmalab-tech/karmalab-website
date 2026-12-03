@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { KLSectionNumber } from '../KLSectionNumber';
 import { ParallaxImage } from '../ParallaxImage';
 import { KLButton } from '../KLButton';
 import { IconArrowRight } from '../Icons';
@@ -136,11 +135,8 @@ export const SectionWhatWeDo = () => (
         />
       </div>
 
-      {COPY.map(({ n, label, paragraphs }) => (
+      {COPY.map(({ n, paragraphs }) => (
         <div key={n}>
-          <div className="mb-6 sm:mb-12 relative z-1">
-            <KLSectionNumber n={n} label={label} />
-          </div>
           <div className="mb-8 sm:mb-16 relative z-1 space-y-3 text-lg sm:text-xl font-sans font-light leading-normal">
             {paragraphs.map(({ className, content }, i) => (
               <p key={i} className={className}>

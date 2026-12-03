@@ -1,5 +1,4 @@
 import { KLButton } from '../KLButton';
-import { KLSectionNumber } from '../KLSectionNumber';
 import { IconArrowUpRight } from '../Icons';
 import { sectionWrapClass } from './shared';
 
@@ -29,10 +28,6 @@ export const SectionOpenSource = () => (
         backgroundSize: '120px 120px',
       }}
     />
-
-    <div className="relative mb-14">
-      <KLSectionNumber n="06" label="Open Source" />
-    </div>
 
     <div className="relative grid items-center grid-cols-[1fr_460px] gap-16 max-md:grid-cols-1 max-md:gap-10">
       <div>

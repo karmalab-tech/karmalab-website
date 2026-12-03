@@ -16,7 +16,7 @@ export const SectionCTA = ({ onContact }: SectionCTAProps) => (
   >
     <div className="flex items-center gap-[clamp(32px,5vw,80px)] max-md:flex-col max-md:gap-10">
       <div className="flex-none basis-[40%] max-w-[40%] max-md:flex-none max-md:max-w-[min(280px,72vw)] max-md:w-full max-md:mx-auto">
-        <img src="/assets/dog.png" alt="" className="w-full h-auto block rounded-2xl" />
+        <img src="/assets/dog.png" alt="" className="w-full h-auto block" />
       </div>
 
       <div className="flex-1 max-md:max-w-full">

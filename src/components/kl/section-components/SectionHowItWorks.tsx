@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
-import { KLSectionNumber } from '../KLSectionNumber';
 import { IconArrowRight } from '../Icons';
 import { ParallaxImage } from '../ParallaxImage';
 import { sectionWrapClass } from './shared';
@@ -89,9 +88,8 @@ const phases = [
 type Phase = (typeof phases)[number];
 
 const PhaseCard = ({ phase }: { phase: Phase }) => (
-  <div className="p-7 pb-10 border-y sm:border-x border-(--border-solid)">
+  <div className="p-7 pb-10">
     <div className="font-sans font-normal text-[28px] tracking-[-0.02em] text-kl-bone leading-[1.12]">
-      <span className="font-mono text-sm tracking-widest text-kl-pink mr-1.5">{phase.n}</span>
       {phase.label}
     </div>
     <p className="mt-5 text-kl-bone text-[17px] leading-normal font-sans font-light">
@@ -148,10 +146,6 @@ const ImgBox = ({
 
 export const SectionHowItWorks = () => (
   <section id="how-it-works" className={`${sectionWrapClass} max-md:px-0!`}>
-    <div className="mb-4 md:mb-14 max-md:px-6">
-      <KLSectionNumber n="02" label="How it works" />
-    </div>
-
     {/* Stair layout — no gap between columns, borders merge via marginLeft: -1 */}
     <div className="flex md:items-start max-md:flex-col">
       {/* ── Column 1 ── */}

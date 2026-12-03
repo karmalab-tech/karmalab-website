@@ -21,15 +21,13 @@ export const KLIconButton = ({
   const [h, setH] = useState(false);
   const [p, setP] = useState(false);
   const a =
-    accent === 'lime'
-      ? { base: '#85FF00', hot: '#AFFF56', glow: 'rgba(133,255,0,.45)' }
-      : { base: '#FB48C4', hot: '#FD7BD8', glow: 'rgba(251, 72, 196,.45)' };
+    accent === 'lime' ? { base: '#85FF00', hot: '#AFFF56' } : { base: '#FB48C4', hot: '#FD7BD8' };
   return (
     <button
       onClick={onClick}
       title={title}
       aria-label={title}
-      className="inline-flex items-center justify-center rounded-pill cursor-pointer"
+      className="inline-flex items-center justify-center cursor-pointer"
       onMouseEnter={() => setH(true)}
       onMouseLeave={() => {
         setH(false);
@@ -45,7 +43,6 @@ export const KLIconButton = ({
         color: h ? a.hot : a.base,
         transition: 'all 180ms cubic-bezier(.22,1,.36,1)',
         transform: p ? 'scale(.94)' : 'scale(1)',
-        boxShadow: h ? `0 0 24px ${a.glow}` : 'none',
         backdropFilter: 'blur(10px)',
         WebkitBackdropFilter: 'blur(10px)',
         ...style,

@@ -1,0 +1,71 @@
+---
+/*
+ * /projects/<slug> serves two kinds of page:
+ *  - category pages (live layout; the new filtered views are at /new_projects/<slug>)
+ *  - project pages (one Markdown file each in src/content/projects/)
+ */
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import CategoryPage from '../../components/CategoryPage';
+import ProjectPage from '../../components/ProjectPage';
+import { categories } from '../../data/projects';
+import type { Category } from '../../data/projects';
+import type { ProjectEntry } from '../../lib/projectsContent';
+
+export async function getStaticPaths() {
+  // Entries with `page: false` (e.g. the showreel) only appear on the home page.
+  const projects = (await getCollection('projects')).filter((p) => p.data.page);
+  const clash = projects.find((p) => categories.some((c) => c.slug === p.id));
+  if (clash) {
+    throw new Error(
+      `Project "${clash.id}" uses the same URL as a category. Rename src/content/projects/${clash.id}.md`,
+    );
+  }
+  return [
+    ...categories.map((category) => ({
+      params: { slug: category.slug },
+      props: { kind: 'category' as const, category },
+    })),
+    ...projects.map((project) => ({
+      params: { slug: project.id },
+      props: { kind: 'project' as const, project },
+    })),
+  ];
+}
+
+type Props = { kind: 'category'; category: Category } | { kind: 'project'; project: ProjectEntry };
+
+const props = Astro.props as Props;
+const rendered = props.kind === 'project' ? await render(props.project) : null;
+const Content = rendered?.Content;
+const hasBody =
+  props.kind === 'project' &&
+  props.project.body
+    ?.trim()
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .trim();
+---
+
+{
+  props.kind === 'category' ? (
+    <Layout title={`KarmaLab - ${props.category.label}`} description={props.category.copy}>
+      <CategoryPage category={props.category} client:load />
+    </Layout>
+  ) : (
+    <Layout
+      title={`${props.project.data.title} - KarmaLab`}
+      description={props.project.data.summary}
+      ogImage={props.project.data.images[0].src}
+    >
+      <ProjectPage
+        client:load
+        title={props.project.data.title}
+        summary={props.project.data.summary}
+        link={props.project.data.link}
+        images={props.project.data.images}
+      >
+        {hasBody && Content && <Content />}
+      </ProjectPage>
+    </Layout>
+  )
+}

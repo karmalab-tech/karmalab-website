@@ -1,7 +1,4 @@
 import { Fragment } from 'react';
-import { KLEyebrow } from '../KLEyebrow';
-import { KLSectionNumber } from '../KLSectionNumber';
-import { KLBorderedGrid, KLBorderedCell } from '../KLBorderedGrid';
 import { sectionWrapClass } from './shared';
 
 const clientTypes = [
@@ -45,13 +42,9 @@ const clients = [
 
 export const SectionForWho = () => (
   <section id="clients" className={`${sectionWrapClass} max-md:px-0`}>
-    <div className="mb-10 md:mb-18 max-md:px-8">
-      <KLSectionNumber n="03" label="For whom" />
-    </div>
-
-    <KLBorderedGrid columns={2} className="max-md:grid-cols-1! max-md:*:border-r-0!">
-      {clientTypes.map((ct, i) => (
-        <KLBorderedCell key={ct.label} hasRight={i % 2 === 0} lastRow={i >= clientTypes.length - 2}>
+    <div className="grid grid-cols-2 gap-x-16 gap-y-12 max-md:grid-cols-1 max-md:gap-y-10 max-md:px-3">
+      {clientTypes.map((ct) => (
+        <div key={ct.label}>
           <div className="flex gap-6 items-start max-md:hidden">
             <div className="shrink-0 w-[100px] h-[100px] overflow-hidden">
               {ct.image && (
@@ -80,13 +73,12 @@ export const SectionForWho = () => (
             </div>
             <p className="mt-3 mb-0 text-kl-fog text-base leading-[1.55] px-5">{ct.desc}</p>
           </div>
-        </KLBorderedCell>
+        </div>
       ))}
-    </KLBorderedGrid>
+    </div>
 
     <div className="mt-24 max-md:px-8">
-      <KLEyebrow>Our clients</KLEyebrow>
-      <div className="mt-8 flex flex-wrap gap-x-6 md:gap-x-5 gap-y-1.5">
+      <div className="flex flex-wrap gap-x-6 md:gap-x-5 gap-y-1.5">
         {clients.map((c, i) => (
           <Fragment key={c}>
             <span className="font-sans font-light text-xl text-kl-ash leading-[1.6]">{c}</span>

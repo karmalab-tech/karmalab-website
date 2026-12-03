@@ -18,12 +18,6 @@ function CategorySection({ category, index }: { category: Category; index: numbe
           className="font-sans font-normal leading-[1.02] tracking-[-0.02em] text-kl-bone m-0"
           style={{ fontSize: 'clamp(32px, 5vw, 48px)' }}
         >
-          <span
-            className="font-mono tracking-widest text-kl-pink mr-2"
-            style={{ fontSize: '0.4em' }}
-          >
-            {category.n}
-          </span>
           {category.label}
         </h2>
 
@@ -34,16 +28,12 @@ function CategorySection({ category, index }: { category: Category; index: numbe
           {category.copy}
         </p>
 
-        <div className="mt-8 flex flex-wrap gap-x-4 gap-y-4">
-          {category.tags.map((t) => (
-            <span
-              key={t}
-              className="text-sm md:text-md font-mono tracking-[0.06em] text-kl-lime-hot px-3 py-1.5 md:px-4 md:py-2 border border-kl-lime rounded-pill bg-[rgba(20,20,23,0.5)]"
-            >
-              {t}
-            </span>
-          ))}
-        </div>
+        <p
+          className="mt-8 font-sans font-light text-kl-bone"
+          style={{ fontSize: 'clamp(16px, 1.4vw, 19px)' }}
+        >
+          {category.tags.join(', ')}
+        </p>
       </div>
 
       {/* Right half: video grid */}

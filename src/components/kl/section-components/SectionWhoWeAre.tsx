@@ -1,5 +1,4 @@
 import { KLButton } from '../KLButton';
-import { KLSectionNumber } from '../KLSectionNumber';
 import { IconArrowUpRight } from '../Icons';
 import { sectionWrapClass } from './shared';
 
@@ -9,10 +8,6 @@ const portraitNoiseSvg = encodeURIComponent(
 
 export const SectionWhoWeAre = () => (
   <section id="who-we-are" className={sectionWrapClass}>
-    <div className="mb-14">
-      <KLSectionNumber n="05" label="Who we are" />
-    </div>
-
     <div className="grid items-center grid-cols-[540px_1fr] gap-16 max-md:grid-cols-1 max-md:gap-10">
       {/* Portrait placeholder */}
       <div className="w-full aspect-square  overflow-hidden relative max-md:w-[min(280px,70vw)] max-md:mx-auto">

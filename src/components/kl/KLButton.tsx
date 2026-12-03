@@ -34,8 +34,8 @@ export const KLButton = ({
   const s = sizes[size];
   const a =
     accent === 'pink'
-      ? { base: '#FB48C4', hot: '#FD7BD8', deep: '#C12E9A', glow: 'rgba(251, 72, 196,.5)' }
-      : { base: '#85FF00', hot: '#AFFF56', deep: '#5BB300', glow: 'rgba(133,255,0,.5)' };
+      ? { base: '#FB48C4', hot: '#FD7BD8', deep: '#C12E9A' }
+      : { base: '#85FF00', hot: '#AFFF56', deep: '#5BB300' };
   const base: CSSProperties = {
     fontFamily: "'Space Grotesk', sans-serif",
     fontWeight: 500,
@@ -56,7 +56,6 @@ export const KLButton = ({
       background: h ? a.hot : 'transparent',
       borderColor: h ? a.hot : a.base,
       color: p ? a.deep : h ? '#000' : a.base,
-      boxShadow: h ? `0 0 0 1px ${a.glow}, 0 0 28px ${a.glow}` : 'none',
       ...backdropStyle,
     },
     ghost: {
@@ -74,7 +73,7 @@ export const KLButton = ({
   };
   const sharedProps = {
     className:
-      'inline-flex items-center no-underline whitespace-nowrap rounded-pill cursor-pointer font-sans font-medium',
+      'inline-flex items-center no-underline whitespace-nowrap cursor-pointer font-sans font-medium',
     onMouseEnter: () => setH(true),
     onMouseLeave: () => {
       setH(false);
