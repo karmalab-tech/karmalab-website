@@ -1,10 +1,10 @@
 ---
 title: Mayer Relles
-summary: An interactive conversation with a Holocaust survivor, built from his own recorded testimony.
+summary: What if you could have a conversation with someone you loved, decades after they were gone?
 featured: 1
 link:
   href: https://mayerrelles.com
-  label: Open the project
+  label: Hear Mayer's story
 images:
   - { src: /projects/mayer-relles/frame-portrait.jpg, alt: Mayer Relles speaking in his armchair }
   - {

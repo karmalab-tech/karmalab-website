@@ -1,10 +1,10 @@
 ---
 title: Default Settings
-summary: An interactive experience revealing the bias of AI image models.
+summary: Everyday, we create more images with generative AI. These images are not neutral.
 featured: 2
 link:
   href: https://unbias.karmalab.tech/experience
-  label: Open the project
+  label: View project
 images:
   - {
       src: /projects/default-settings/grid-person.jpg,
@@ -24,14 +24,10 @@ images:
     }
 ---
 
-Everyday, we create more images with generative AI. These images are not neutral.
-
 When you prompt an image model, it doesn't give you a random person. It gives you the most average one, even if you ask many, many times. Ask for _a person_ fifteen times and the same young, healthy, perfect faces come back.
 
-## The experience
+_Default Settings_ (_Paramètres par défaut_ in French) lets you try it for yourself. Start from a simple prompt, then refine it one step at a time: age, origin, profession, gender. Every prompt is run fifteen times with the same model.
 
-_Default Settings_ (_Paramètres par défaut_ in French) lets you try it for yourself. Start from **“Create a photo of a person.”**, then refine the prompt one step at a time: an age, an origin, a profession, a gender. Every prompt was run fifteen times in a row with the same image model.
+Every time you remove a bias, the rest still falls back to the default: name a profession and the model picks a default gender, pick an age or an origin and the model generates the same, default person.
 
-Each word you add removes one bias. Everything left unsaid still falls back to the default: name a profession and the model picks a gender for you, name an age or an origin and the faces, bodies and settings still converge on one look.
-
-It runs online and as a full-screen, touch-first installation for exhibitions.
+The experience was presented to the public at [IAgora Festival](https://iagora.fr) in Paris and Strasbourg in October and November 2026.

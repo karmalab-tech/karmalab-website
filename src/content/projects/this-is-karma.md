@@ -1,7 +1,7 @@
 ---
 # Home showcase entry only: no page of its own. Clicking it plays the full showreel.
 title: This is Karma
-summary: Our showreel, starring Karma.
+summary: Introducing KarmaLab with our favourite mascot.
 featured: 3
 page: false
 video: https://karmalab-cdn.s3.us-east-1.amazonaws.com/karmalab_video_start.mp4

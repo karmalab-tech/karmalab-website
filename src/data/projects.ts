@@ -81,7 +81,7 @@ export const categories: Category[] = [
       {
         client: 'This is Karma',
         preview: true,
-        title: 'KarmaLab showreel',
+        title: 'Introducing KarmaLab with our favourite mascot - 2026',
         video: 'https://karmalab-cdn.s3.us-east-1.amazonaws.com/karmalab_video_start.mp4',
         modalVideo: {
           high: 'https://karmalab-cdn.s3.us-east-1.amazonaws.com/karmalab_video_desktop.mp4',
@@ -100,7 +100,8 @@ export const categories: Category[] = [
     projects: [
       {
         client: 'Mayer Relles',
-        title: 'Interactive conversation with a Holocaust survivor - 2026',
+        title:
+          'What if you could have a conversation with someone you loved, decades after they were gone? - 2026',
         image: '/projects/mayer-relles/frame-portrait.jpg',
         page: 'mayer-relles',
         pinned: true,
@@ -108,7 +109,8 @@ export const categories: Category[] = [
       },
       {
         client: 'Default Settings',
-        title: 'Interactive experience revealing the bias of AI image models - 2026',
+        title:
+          'Everyday, we create more images with generative AI. These images are not neutral. - 2026',
         image: '/projects/default-settings/grid-person.jpg',
         page: 'default-settings',
         pinned: true,

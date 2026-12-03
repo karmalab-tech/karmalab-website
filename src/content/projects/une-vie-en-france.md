@@ -3,10 +3,9 @@ title: Une vie en France
 date: '2026'
 summary: Short-form biopic series produced by Cinétévé for France Télévisions.
 video: https://karmalab-cdn.s3.us-east-1.amazonaws.com/Kenzo_1.mp4
-# TODO(link): replace with the real page (france.tv, press, etc.)
 link:
-  href: https://karmalab-cdn.s3.us-east-1.amazonaws.com/Kenzo_1.mp4
-  label: Open the project
+  href: https://www.france.tv/societe/magazine-d-actualites/une-vie-en-france/
+  label: Watch on france.tv
 images:
   - { src: /projects/une-vie-en-france/still-2.jpg, alt: A fashion atelier in deep blue light }
   - {
@@ -23,11 +22,13 @@ images:
     }
 ---
 
-_Une vie en France_ is a short-form biopic series produced by **Cinétévé** for **France Télévisions**.
+_Une vie en France_ is a one-minute biographical TV series portraying figures whose lives reshaped France through migration, created with emerging digital production tools in a digital oil-painting aesthetic.
 
-<!-- TODO(copy): one or two paragraphs on the series, the episode shown here, and what KarmaLab did. -->
+KarmaLab directed the episodes dedicated to [Georges Moustaki](https://www.france.tv/societe/magazine-d-actualites/une-vie-en-france/8668026-moustaki.html), [Kenzo Takada](https://www.france.tv/societe/magazine-d-actualites/une-vie-en-france/8633069-kenzo.html), and [Kamel Daoud](https://www.france.tv/societe/magazine-d-actualites/une-vie-en-france/8641761-kamel-daoud.html). Starting from the voice over, the visual narrative was built through historical research, story adaptation, image direction, editing, and sound design.
 
 ## Credits
 
-- Production: Cinétévé
+- Direction: Rony Efrat (KarmaLab)
+- Production: Cinétévé, Atlas V
 - Broadcaster: France Télévisions
+- First aired: July 12, 2026
