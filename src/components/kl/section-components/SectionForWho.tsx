@@ -25,6 +25,7 @@ const clientTypes = [
 ];
 
 const clients = [
+  'Make Believe',
   'ARTE',
   'France Télévisions',
   'Cinétévé',
