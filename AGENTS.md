@@ -36,8 +36,7 @@ src/
       Chrome.tsx            # FloatingChrome (nav), DrawerMenu, ContactModal
       Sections.tsx          # Home sections: WhatWeDo, HowItWorks, ForWho, WhoWeAre, CTA, OpenSource
     HomePage.tsx            # Home page React app
-    ProjectsPage.tsx        # /projects
-    CategoryPage.tsx        # /projects/<category>
+    ProjectsPage.tsx        # /projects and /projects/<category>
     ProjectPage.tsx         # /projects/<project>
   data/
     projects.ts             # Categories + video grid
@@ -165,7 +164,7 @@ In `src/data/projects.ts`, `video` is optional: give `image` instead (a still in
 
 ### Header
 
-`HeaderBar` is a fixed black bar (`HEADER_HEIGHT`, 72px) with the logo centred, used on the new pages and project pages, which offset their content by `HEADER_HEIGHT`. `FloatingChrome` is the live floating header.
+`HeaderBar` is a fixed black bar (`HEADER_HEIGHT`, 72px) with the logo centred, used on every page; pages offset their content by `HEADER_HEIGHT`. `FloatingChrome` (the old floating header) is no longer used by any page.
 
 ### Edit home page copy
 
@@ -214,7 +213,7 @@ as shown above.
 
 ## Pages & routing
 
-**Preview pages (temporary).** The redesign lives on `/new_home` (`NewHomePage.tsx`) and `/new_projects` (`NewProjectsPage.tsx`, plus `/new_projects/<category>`), both `noindex`. `/` and `/projects` keep the live layout (`HomePage.tsx` with the showreel hero, `ProjectsPage.tsx` / `CategoryPage.tsx`, floating `FloatingChrome` header). New pages and project pages use the black `HeaderBar`. Entries marked `preview: true` in `src/data/projects.ts` only appear on the new pages. To go live: point `src/pages/index.astro` and `src/pages/projects/` at the new components, change the `/new_projects` links back to `/projects`, then delete the old components and the `new_*` pages.
+The redesign is live: `/` is `HomePage.tsx` (featured projects showcase), `/projects` and `/projects/<category>` are `ProjectsPage.tsx` (with `initialFilter` for categories). All pages use the black `HeaderBar`.
 
 | URL                         | Page          | Data source                        |
 | --------------------------- | ------------- | ---------------------------------- |

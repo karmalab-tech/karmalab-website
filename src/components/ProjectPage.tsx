@@ -155,7 +155,7 @@ export default function ProjectPage({ title, summary, link, images, children }: 
           <div ref={textRef} className="max-md:contents md:sticky" style={{ top: tops.text }}>
             <header className="order-1">
               <a
-                href="/new_projects"
+                href="/projects"
                 className="inline-flex items-center gap-2 font-sans font-light tracking-tight text-kl-fog no-underline mb-8 transition-colors duration-180 hover:text-kl-pink"
                 style={{ fontSize: 18 }}
               >

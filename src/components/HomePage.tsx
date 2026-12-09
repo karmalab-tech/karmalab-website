@@ -1,6 +1,7 @@
-import { useState, useEffect, useRef } from 'react';
-import { ReelFixed, HeroBlock, ReelPinnedSpacer } from './kl/Hero';
-import { FloatingChrome, DrawerMenu, ContactModal } from './kl/Chrome';
+import { useState, useEffect } from 'react';
+import { Showcase, type ShowcaseItem, type ShowcaseLayout } from './kl/Showcase';
+import { DrawerMenu, ContactModal } from './kl/Chrome';
+import { HeaderBar } from './kl/HeaderBar';
 import {
   SectionWhatWeDo,
   SectionHowItWorks,
@@ -10,34 +11,21 @@ import {
   SectionCTA,
 } from './kl/Sections';
 
-const TWEAKS = {
-  tagline1: 'There are many ways to create something.',
-  tagline2: 'Most of them almost work.',
-  accentDominance: 'pink',
-  logoTreatment: 'chrome',
-  heroFadeOpacity: 0,
-  heroBlurPx: 5,
-  heroHeightVh: 100,
-  reelPinVh: 160,
-  grainOn: true,
-};
+interface HomePageProps {
+  /** Featured projects (2 or 3): project files in src/content/projects with `featured` set */
+  showcase: ShowcaseItem[];
+}
 
-export default function HomePage() {
+export default function HomePage({ showcase }: HomePageProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [unlocked, setUnlocked] = useState(false);
-  const videoUnlockRef = useRef<(() => void) | null>(null);
-
-  const unlock = () => setUnlocked(true);
-  const relock = () => setUnlocked(false);
-  const watchVideo = () => videoUnlockRef.current?.();
+  // ?home=grid shows the featured projects as a grid instead of the hover panels.
+  // Read after mount: the page is static, so the server render is always 'panels'.
+  const [layout, setLayout] = useState<ShowcaseLayout>('panels');
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > window.innerHeight * 0.3);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    const value = new URLSearchParams(window.location.search).get('home');
+    if (value === 'grid') setLayout('grid');
   }, []);
 
   useEffect(() => {
@@ -60,26 +48,10 @@ export default function HomePage() {
 
   return (
     <>
-      <ReelFixed
-        tweaks={TWEAKS}
-        unlocked={unlocked}
-        onUnlock={unlock}
-        onRelock={relock}
-        onRegisterUnlock={(fn) => {
-          videoUnlockRef.current = fn;
-        }}
-      />
-      <FloatingChrome
-        onOpenMenu={() => setMenuOpen(true)}
-        onOpenContact={openContact}
-        scrolled={scrolled}
-        startHidden={true}
-        hidden={unlocked}
-      />
+      <HeaderBar onOpenMenu={() => setMenuOpen(true)} onOpenContact={openContact} />
 
       <main style={{ position: 'relative' }}>
-        <HeroBlock onContact={openContact} onUnlock={watchVideo} tweaks={TWEAKS} />
-        <ReelPinnedSpacer tweaks={TWEAKS} />
+        <Showcase items={showcase} onContact={openContact} layout={layout} />
 
         <div className="relative bg-kl-black" style={{ zIndex: 5 }}>
           <SectionWhatWeDo />
