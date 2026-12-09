@@ -213,8 +213,8 @@ export const LazyGridVideo = ({ video }: { video: NonNullable<Project['video']> 
 };
 
 export const SectionProjectsGrid = ({ projects: all }: ProjectsGridProps) => {
-  // The live /projects grid: video projects only, without the entries kept for the new pages.
-  const projects = all.filter((p) => p.video && !p.preview);
+  // Video projects only.
+  const projects = all.filter((p) => p.video);
   const [activeProject, setActiveProject] = useState<Project | null>(null);
 
   const activeVideo = activeProject?.modalVideo ?? activeProject?.video ?? null;

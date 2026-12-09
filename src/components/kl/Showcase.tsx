@@ -208,7 +208,7 @@ export const Showcase = ({ items, onContact, layout = 'panels' }: ShowcaseProps)
       )}
 
       <div className="flex items-center gap-5 h-[120px] px-[clamp(24px,6vw,96px)] max-md:h-auto max-md:flex-col max-md:items-start max-md:gap-2.5 max-md:py-10 max-md:px-6">
-        <KLButton size="lg" href="/new_projects">
+        <KLButton size="lg" href="/projects">
           All projects <IconArrowRight size={16} />
         </KLButton>
         <KLButton variant="text" size="lg" onClick={onContact}>
